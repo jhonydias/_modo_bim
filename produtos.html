@@ -384,6 +384,8 @@
         /* Segundo card com capa (task 24): a capa troca de lado, como os kit-item. */
         .prod-card--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
         .prod-card--flip .prod-media { order: 2; }
+        /* Arte quadrada (task 25, treinamento): em 4:5 o texto da arte seria cortado. */
+        .prod-media--square { aspect-ratio: 1 / 1; }
 
         /* Produto anunciado, ainda sem página de destino */
         .prod-card.is-soon { opacity: 0.72; }
@@ -547,10 +549,25 @@
             </div>
 
             <div class="prod-grid">
-                <!-- Kit de Projeto BIM (task 23): o único card com imagem. Ocupa a linha
-                     inteira e leva para a página do kit (kit.html), na mesma aba — o
-                     checkout da Kiwify fica nos CTAs de lá. -->
-                <a class="prod-card prod-card--media reveal" href="kit.html">
+                <!-- Treinamento BIM na Prática (task 25): primeiro da vitrine, por ser o
+                     produto de maior valor e o único com data de turma. A arte é quadrada,
+                     daí o --square. O checkout da Kiwify fica nos CTAs de treinamento.html. -->
+                <a class="prod-card prod-card--media reveal" href="treinamento.html">
+                    <figure class="prod-media prod-media--square">
+                        <img src="img/treinamento-capa.jpg" width="1080" height="1080" alt="Arte do Treinamento BIM na Prática" loading="lazy" decoding="async" />
+                    </figure>
+                    <div class="prod-body">
+                        <span class="prod-tag">Treinamento ao vivo · R$ 710</span>
+                        <h2 class="prod-name">BIM na Prática em Archicad</h2>
+                        <p class="prod-desc">Em cinco sábados ao vivo, você desenvolve um projeto completo em BIM, do levantamento à publicação, com o Template Base _modo_bim incluso.</p>
+                        <span class="prod-go">conhecer o treinamento <span class="arr">→</span></span>
+                    </div>
+                </a>
+
+                <!-- Kit de Projeto BIM (task 23). Leva para a página do kit (kit.html), na
+                     mesma aba — o checkout da Kiwify fica nos CTAs de lá. Desde a task 25 a
+                     capa fica à direita (--flip), para a vitrine continuar alternando. -->
+                <a class="prod-card prod-card--media prod-card--flip reveal" href="kit.html">
                     <figure class="prod-media">
                         <img src="img/capa-kit.png" width="1080" height="1350" alt="Capa do Kit de Projeto BIM" loading="lazy" decoding="async" />
                     </figure>
@@ -563,9 +580,9 @@
                 </a>
 
                 <!-- Conversor BCF → PDF (task 24): ferramenta gratuita que capta o lead
-                     pelo e-mail. Mesmo card com capa do kit, com a capa do outro lado
-                     (--flip) para a vitrine alternar como os kit-item. -->
-                <a class="prod-card prod-card--media prod-card--flip reveal" href="bcf-para-pdf.html">
+                     pelo e-mail. Mesmo card com capa do kit; desde a task 25 a capa volta
+                     para a esquerda, alternando com o kit acima. -->
+                <a class="prod-card prod-card--media reveal" href="bcf-para-pdf.html">
                     <figure class="prod-media">
                         <img src="img/capa-bcf.png" width="1080" height="1350" alt="Capa do Conversor BCF para PDF" loading="lazy" decoding="async" />
                     </figure>

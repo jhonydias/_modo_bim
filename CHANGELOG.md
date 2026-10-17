@@ -5,6 +5,21 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ---
 
+## 2026-10-17
+
+### Treinamento BIM na Prática em Archicad: página de produto no padrão do site (task 25) · `treinamento.html` (novo), `produtos.html`, `sitemap.xml`, `img/` (5 novas), `tests/e2e/`
+- **Página nova `treinamento.html`, construída sobre o `kit.html`.** O material chegou em `treinamento/` com Source Serif 4 e Inter do Google Fonts, vinho `#7F1620`, texto quase preto, seção do template em marrom, topo e rodapé próprios e nenhum movimento. Agora usa o `:root` do kit sem nenhum token novo, a nav e o rodapé do site, `.btn` com seta, `.label`, `.h-sec` + `em.it`, `.step`, `.publico-*`, `.autoras` com a foto em P&B que ganha cor, balões `.quote`, `.oferta`/`.preco`, acordeão `.faq-*`, `.cta-final` e o `#modoPattern` com brilho na seção "o problema" e na CTA final. Os números do Template Base usam o `.stat-num`/`.stat-cap` do index, e a seção sai do marrom para o fundo claro, como pede a regra de cor da marca. **Todo o texto do cliente foi preservado**; só entraram os rótulos das seções e os textos `alt`.
+- **Seções:** hero com a arte quadrada, o problema, projeto modelo (o parágrafo da "bandeira" virou manifesto em serif itálico cereja), cronograma com as cinco aulas (07/11 a 05/12, todas conferidas como sábado) e o horário, Template Base com os oito números, o que mais está incluso, público com o aviso do Archicad 28, autoras, ex-alunos, depoimentos, oferta (R$ 710,00, 12x, cupom do _bim_club por R$ 603,50), FAQ e CTA final.
+- **Checkout:** os três CTAs de compra (hero, cartão de preço, CTA final) levam a `https://pay.kiwify.com.br/RISJnhi` em nova aba com `rel="noopener"`, marcados com `data-checkout`. O placeholder `LINK_CHECKOUT_KIWIFY` saiu. O link de texto do hero leva a `#cronograma`.
+- **`<head>` completo:** canonical, `robots`, `theme-color`, Open Graph e Twitter com a arte (1080×1080), fontes self-hosted com preload e JSON-LD `Course` com a turma (`CourseInstance` online, datas, sábados das 10h às 16h) e a oferta em BRL.
+- **Imagens:** `img/treinamento-capa.jpg`, `img/template-base.jpg` e `img/exaluno-1/2/3.jpg`. As capturas dos ex-alunos 1 e 2 tinham a barra de tarefas do Windows (relógio, clima, ícones) e foram recortadas; as três foram reduzidas para 1200 px em JPEG progressivo (349 KB → 116 KB e 329 KB → 122 KB nas maiores). A foto das autoras do material é idêntica à `img/dayana-e-joene.jpg` e não foi duplicada. Saiu o `onerror` que escondia a foto quando ela falhava.
+- **`produtos.html`:** card novo com a arte, **primeiro da vitrine** (maior valor e único com data de turma), levando a `treinamento.html`. A arte é quadrada, então ganhou `.prod-media--square` (1:1) para não cortar o texto. Para a vitrine continuar alternando, o kit passou a ter a capa à direita (`--flip`) e o conversor BCF voltou para a esquerda.
+- **O index não mudou:** a seção "Treinamentos" e o resultado do quiz continuam levando à lista de espera, por decisão do cliente.
+- **`sitemap.xml`:** entra `treinamento.html`; data de `produtos.html` atualizada.
+- **Testes:** `treinamento.html` entrou em `PAGINAS` (smoke + responsivo de 390 a 1440 px). `tests/e2e/treinamento.spec.js` (novo, 11 casos): três CTAs no checkout e nenhum placeholder, `imagens/` ou `onerror` sobrando; fontes e cores medidas no browser e nenhuma cor do material; pattern animado; cronograma com datas que são sábado e horário; os oito números; preço e cupom; acordeão; revelação; as seis imagens carregando; link do hero. `produtos.spec.js`: quatro cards com o treinamento primeiro, a moldura quadrada, o clique na arte abre a página e a nova alternância de lados. Unitários 329/329; E2E de treinamento, produtos, kit, smoke e responsivo 242/242 (Chromium + WebKit).
+
+---
+
 ## 2026-10-05
 
 ### Leads do conversor BCF na tabela da lista de espera do Notion (task 24) · `script/Code.gs`, `script/notion-schema.mjs`, `script/notion-bootstrap.mjs`, `tests/unit/`

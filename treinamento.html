@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Treinamento ao vivo de BIM em Archicad: 5 sábados, um projeto modelo completo de arquitetura e interiores e o Template Base _modo_bim incluso." />
+    <link rel="canonical" href="https://modobim.com.br/treinamento.html" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#81161E" />
+
+    <meta property="og:type" content="product" />
+    <meta property="og:site_name" content="_modo_bim" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="BIM na Prática em Archicad | _modo_bim" />
+    <meta property="og:description" content="Em cinco sábados ao vivo, um projeto completo em BIM, do levantamento à publicação, com o Template Base _modo_bim incluso." />
+    <meta property="og:url" content="https://modobim.com.br/treinamento.html" />
+    <meta property="og:image" content="https://modobim.com.br/img/treinamento-capa.jpg" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:image:alt" content="Arte do Treinamento BIM na Prática sobre fundo vermelho, com o desenho de uma casa e os selos ao vivo, template exclusivo e certificado" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BIM na Prática em Archicad | _modo_bim" />
+    <meta name="twitter:description" content="Em cinco sábados ao vivo, um projeto completo em BIM, do levantamento à publicação, com o Template Base _modo_bim incluso." />
+    <meta name="twitter:image" content="https://modobim.com.br/img/treinamento-capa.jpg" />
+    <title>BIM na Prática em Archicad | _modo_bim</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Course ligado a organizacao e ao site declarados no index.html. A turma é a
+         hasCourseInstance: ao abrir uma turma nova, trocar as datas aqui e na página. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "BIM na Prática em Archicad",
+      "description": "Treinamento ao vivo de BIM em Archicad: 5 sábados, um projeto modelo completo de arquitetura e interiores e o Template Base _modo_bim incluso.",
+      "url": "https://modobim.com.br/treinamento.html",
+      "image": "https://modobim.com.br/img/treinamento-capa.jpg",
+      "inLanguage": "pt-BR",
+      "educationalLevel": "Básico ao intermediário",
+      "provider": {
+        "@id": "https://modobim.com.br/#organizacao"
+      },
+      "isPartOf": {
+        "@id": "https://modobim.com.br/#site"
+      },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "location": "Google Meet",
+        "startDate": "2026-11-07",
+        "endDate": "2026-12-05",
+        "courseSchedule": {
+          "@type": "Schedule",
+          "repeatFrequency": "P1W",
+          "byDay": "https://schema.org/Saturday",
+          "startTime": "10:00",
+          "endTime": "16:00",
+          "repeatCount": 5
+        }
+      },
+      "offers": {
+        "@type": "Offer",
+        "category": "Paid",
+        "price": "710.00",
+        "priceCurrency": "BRL",
+        "availability": "https://schema.org/LimitedAvailability",
+        "url": "https://modobim.com.br/treinamento.html"
+      }
+    }
+    </script>
+
+    <!-- Fontes self-hosted (task 21 · T4), iguais às de produtos.html: nenhuma origem de
+         terceiro no caminho crítico. Só os dois pesos do primeiro paint são pré-carregados.
+         crossorigin é obrigatório no preload de fonte mesmo em mesma origem. -->
+    <link rel="preload" as="font" type="font/woff2" href="fonts/sentient-400.subset.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin-wght-normal.subset.woff2" crossorigin />
+    <!-- Neue Haas Grotesk (detalhe) é fonte licenciada e não é baixada: --detail cai no
+         fallback Helvetica Neue / Arial, que é do sistema e custa zero byte. -->
+
+    <style>
+        /* ============================================
+           FONTES SELF-HOSTED  (task 21 · T4)
+           Subsets em fonts/, gerados por scripts/build-fonts.mjs.
+           Pesos declarados = os cinco que o site realmente renderiza, medidos nas
+           requisições reais do Lighthouse: Sentient 300i/400/400i/500/700 e Inter
+           variável. Declarar peso que ninguém usa não custa byte, mas mente sobre
+           o design; declarar de menos faz o navegador sintetizar itálico/negrito.
+           ============================================ */
+        @font-face {
+            font-family: 'Sentient';
+            src: url('fonts/sentient-400.subset.woff2') format('woff2');
+            font-weight: 400; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Sentient';
+            src: url('fonts/sentient-500.subset.woff2') format('woff2');
+            font-weight: 500; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Sentient';
+            src: url('fonts/sentient-700.subset.woff2') format('woff2');
+            font-weight: 700; font-style: normal; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Sentient';
+            src: url('fonts/sentient-300-italic.subset.woff2') format('woff2');
+            font-weight: 300; font-style: italic; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Sentient';
+            src: url('fonts/sentient-400-italic.subset.woff2') format('woff2');
+            font-weight: 400; font-style: italic; font-display: swap;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: url('fonts/inter-latin-wght-normal.subset.woff2') format('woff2');
+            font-weight: 100 900; font-style: normal; font-display: swap;
+        }
+
+        /* ============================================
+           DESIGN TOKENS — mesmos do index.html
+           ============================================ */
+        :root {
+            --cereja: #81161E;        /* vermelho principal (paleta oficial) */
+            --cereja-deep: #470000;   /* cereja escuro (paleta oficial) */
+            --cream: #EFEEE9;
+            --cream-2: #E6E3DB;
+            --olive: #5F6245;
+            --olive-deep: #4C4F37;
+
+            /* REGRA DE COR: fundo claro → texto militar com destaques cereja;
+               fundo cereja → texto Cloud Dancer. */
+            --ink: #4C4F37;                      /* texto sobre fundo claro: verde militar escuro */
+            --ink-soft: rgba(76, 79, 55, 0.82);  /* texto secundário */
+            --ink-muted: rgba(76, 79, 55, 0.58); /* texto de apoio */
+            /* AA 4,5:1 sobre --cream e --cream-2 para texto pequeno (task 21 · T11) */
+            --ink-aa: rgba(76, 79, 55, 0.84);
+            --line: rgba(76, 79, 55, 0.2);       /* linhas/divisores */
+
+            --cloud: #EFEEE9;
+            --cloud-soft: rgba(239, 238, 233, 0.72);
+            --cloud-muted: rgba(239, 238, 233, 0.5);
+            --cloud-line: rgba(239, 238, 233, 0.28);
+
+            --serif: 'Sentient', Georgia, 'Times New Roman', serif;   /* títulos / impacto */
+            --sans: 'Inter', system-ui, -apple-system, sans-serif;     /* textos / corpo */
+            --detail: 'Neue Haas Grotesk', 'Helvetica Neue', Arial, sans-serif; /* detalhe / labels */
+
+            --ease: cubic-bezier(0.65, 0.05, 0.36, 1);
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+            --maxw: 1180px;
+            --gutter: clamp(26px, 6vw, 72px);
+            /* só a barra do topo: como em produtos.html, sem o selecionador de seções */
+            --bar-h: 60px;
+        }
+
+        /* ============================================
+           RESET / BASE
+           ============================================ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 12px); }
+        body {
+            font-family: var(--sans);
+            font-weight: 400;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ============================================
+           SHARED PRIMITIVES
+           ============================================ */
+        .wrap {
+            width: 100%;
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding-left: var(--gutter);
+            padding-right: var(--gutter);
+        }
+        .section { padding: clamp(72px, 11vw, 150px) 0; }
+
+        .label {
+            font-family: var(--detail);
+            font-size: 11px;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--cereja);
+        }
+        .label.muted { color: var(--ink-aa); }
+
+        /* Títulos: vermelho sobre fundo claro… */
+        h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.04; color: var(--cereja); }
+        /* …e branco sobre fundo cereja. */
+        .on-cereja h1, .on-cereja h2, .on-cereja h3,
+        .cta-final h1, .cta-final h2, .cta-final h3 { color: var(--cloud); }
+        .display { font-size: clamp(40px, 6.4vw, 84px); }
+        .h-sec { font-size: clamp(30px, 4.4vw, 56px); line-height: 1.08; }
+        em.it { font-style: italic; font-weight: 300; }
+        .us { color: var(--ink-muted); }    /* underscore tint */
+
+        .lead {
+            font-size: clamp(16px, 1.7vw, 19px);
+            color: var(--ink-soft);
+            font-weight: 300;
+            max-width: 56ch;
+        }
+
+        /* Cabeçalho de seção: label + título + lead */
+        .sec-head { max-width: 60ch; margin-bottom: clamp(40px, 6vw, 72px); }
+        .sec-head .h-sec { margin: 16px 0 20px; }
+
+        /* Wordmark */
+        .wordmark {
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: var(--cereja);
+            white-space: nowrap;
+        }
+        .wordmark .b { font-style: italic; font-weight: 400; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--detail);
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            font-weight: 600;
+            padding: 15px 28px;
+            border-radius: 999px;
+            transition: transform 0.35s var(--ease-out), background 0.35s var(--ease), color 0.35s var(--ease), gap 0.35s var(--ease-out);
+        }
+        .btn .arr { transition: transform 0.35s var(--ease-out); }
+        .btn:hover .arr { transform: translateX(4px); }
+        .btn-olive { background: var(--olive); color: var(--cloud); }
+        .btn-olive:hover { background: var(--olive-deep); transform: translateY(-2px); gap: 16px; }
+        .btn-cream { background: var(--cream); color: var(--ink); }
+        .btn-cream:hover { transform: translateY(-2px); gap: 16px; }
+        .btn-ghost-light {
+            background: rgba(239, 238, 233, 0.08);
+            color: var(--cloud);
+            border: 1px solid var(--cloud-line);
+        }
+        .btn-ghost-light:hover { background: rgba(239, 238, 233, 0.16); transform: translateY(-2px); }
+
+        /* Text link with arrow */
+        .tlink {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: clamp(17px, 1.9vw, 21px);
+            color: var(--ink);
+            padding-bottom: 3px;
+            border-bottom: 1px solid var(--ink);
+            transition: gap 0.35s var(--ease-out), opacity 0.3s var(--ease);
+        }
+        .tlink .arr { font-style: normal; transition: transform 0.35s var(--ease-out); }
+        .tlink:hover { gap: 16px; }
+        .tlink:hover .arr { transform: translateX(4px); }
+
+        /* Lista com "_" como marcador — a marca do site para item (ver .svc-desc no index) */
+        .us-list li { position: relative; padding-left: 1.1em; }
+        .us-list li::before { content: '_'; position: absolute; left: 0; top: 0; color: var(--cereja); font-weight: 600; }
+
+        /* ============================================
+           NAV — mesma barra do index, sem o selecionador de seções
+           ============================================ */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(239, 238, 233, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: var(--bar-h);
+            background: inherit;
+        }
+        .nav-toggle { display: flex; flex-direction: column; gap: 5px; padding: 8px; z-index: 60; }
+        .nav-toggle span { width: 24px; height: 1.5px; background: var(--cereja); transition: transform 0.3s var(--ease), opacity 0.3s var(--ease); }
+        .nav-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .nav-toggle.open span:nth-child(2) { opacity: 0; }
+        .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        .nav-links {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: var(--gutter);
+            z-index: 70;
+            min-width: 248px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 2px;
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 26px 64px -34px rgba(71, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity 0.3s var(--ease), transform 0.35s var(--ease-out), visibility 0.3s var(--ease);
+        }
+        .nav-links.open { opacity: 1; visibility: visible; transform: translateY(0); }
+        .nav-links a {
+            font-family: var(--detail);
+            font-size: 14px;
+            letter-spacing: 0.04em;
+            font-weight: 500;
+            color: var(--ink-soft);
+            padding: 11px 14px;
+            border-radius: 8px;
+            transition: color 0.3s var(--ease), background 0.3s var(--ease);
+        }
+        .nav-links a:not(.nav-cta):hover { color: var(--cereja); background: var(--cream-2); }
+        .nav-cta {
+            color: var(--cloud) !important;
+            background: var(--cereja);
+            text-align: center;
+            margin-top: 6px;
+            padding: 13px 18px !important;
+            border-radius: 999px;
+            transition: background 0.3s var(--ease) !important;
+        }
+        .nav-cta:hover { background: var(--cereja-deep); }
+
+        /* ============================================
+           HERO — mesma grade do index
+           ============================================ */
+        .hero { border-bottom: 1px solid var(--line); }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            gap: clamp(32px, 5vw, 72px);
+            align-items: center;
+            min-height: calc(100vh - var(--bar-h));
+            /* só vertical — NÃO usar shorthand aqui, senão zera o gutter lateral do .wrap */
+            padding-top: clamp(40px, 6vw, 80px);
+            padding-bottom: clamp(40px, 6vw, 80px);
+        }
+        /* nome do curso: curto como a frase do index, então volta à escala cheia do .display */
+        .hero-copy .display { margin: 22px 0 26px; max-width: 12ch; }
+        .hero-copy .lead { margin-bottom: 40px; max-width: 40ch; }
+        .hero-actions { display: flex; align-items: center; gap: 22px 28px; flex-wrap: wrap; }
+        .hero-actions .btn { white-space: nowrap; }
+        /* A arte do treinamento é quadrada e já vem com fundo cereja próprio: a moldura só
+           dá raio e sombra. Em 4:5, como a do kit, o texto da arte seria cortado nas laterais. */
+        .hero-media {
+            position: relative;
+            background: var(--cereja);
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            max-height: calc(100vh - var(--bar-h) - 80px);
+            justify-self: center;
+            box-shadow: 0 30px 80px -40px rgba(71, 0, 0, 0.5);
+        }
+        .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ============================================
+           PROBLEMA — o detalhe cereja, com o Pattern brilhando
+           ============================================ */
+        .problema { position: relative; overflow: hidden; background: var(--cereja); color: var(--cloud); }
+        .problema .wrap { position: relative; z-index: 1; }
+        .problema .label { color: var(--cloud-muted); }
+        .problema .h-sec { margin-top: 16px; max-width: 20ch; }
+        .erros {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 clamp(28px, 5vw, 72px);
+            margin: clamp(40px, 6vw, 64px) 0;
+        }
+        .erros li {
+            font-family: var(--serif);
+            font-size: clamp(19px, 2.1vw, 24px);
+            line-height: 1.25;
+            color: var(--cloud);
+            padding: clamp(18px, 2.2vw, 26px) 0 clamp(18px, 2.2vw, 26px) 1.1em;
+            border-top: 1px solid var(--cloud-line);
+        }
+        .erros li::before { color: var(--cloud-muted); top: clamp(18px, 2.2vw, 26px); }
+        .problema .fecho { font-size: clamp(16px, 1.7vw, 19px); font-weight: 300; color: var(--cloud-soft); max-width: 58ch; }
+        .problema .fecho strong { color: var(--cloud); font-weight: 600; }
+
+        /* ============================================
+           LÓGICA — mesmos .step da seção de implementação do index
+           ============================================ */
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 40px); }
+        .step { border-top: 1px solid var(--cereja); padding-top: 22px; }
+        .step-num { font-family: var(--serif); font-size: clamp(34px, 4vw, 48px); color: var(--ink); line-height: 1; margin-bottom: 10px; }
+        .step-when { display: block; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 16px; color: var(--ink-aa); margin-bottom: 6px; }
+        .step-name { font-family: var(--detail); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); }
+        .step-desc { margin-top: 10px; font-size: 15px; line-height: 1.5; font-weight: 300; color: var(--ink-aa); max-width: 32ch; }
+
+        /* ============================================
+           HERO — o que muda em relação ao kit
+           ============================================ */
+        /* três fatos da turma, na voz de detalhe dos rótulos */
+        .hero-facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 26px;
+            margin: -12px 0 36px;
+            font-family: var(--detail);
+            font-size: 13px;
+            letter-spacing: 0.04em;
+            color: var(--ink-aa);
+        }
+        .hero-facts strong { color: var(--ink); font-weight: 600; }
+
+        /* ============================================
+           PROJETO MODELO — cabeçalho à esquerda, texto à direita
+           ============================================ */
+        .modelo-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
+        .modelo-grid .h-sec { margin-top: 16px; }
+        .modelo-text p { color: var(--ink-soft); font-weight: 300; font-size: clamp(16px, 1.7vw, 19px); max-width: 56ch; }
+        .modelo-text p + p { margin-top: 18px; }
+        /* a frase de posicionamento da página */
+        .modelo-text .manifesto {
+            margin-top: clamp(28px, 4vw, 40px);
+            padding-top: 22px;
+            border-top: 1px solid var(--cereja);
+            font-family: var(--serif);
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(20px, 2.3vw, 27px);
+            line-height: 1.3;
+            color: var(--cereja);
+        }
+
+        /* ============================================
+           CRONOGRAMA — uma linha por aula
+           ============================================ */
+        .cronograma { background: var(--cream-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .aula {
+            display: grid;
+            grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr);
+            gap: clamp(16px, 4vw, 64px);
+            padding: clamp(24px, 3.4vw, 40px) 0;
+            border-top: 1px solid var(--line);
+            transition: border-color 0.35s var(--ease);
+        }
+        .aula:last-child { border-bottom: 1px solid var(--line); }
+        .aula:hover { border-top-color: var(--cereja); }
+        .aula .step-num { margin-bottom: 6px; }
+        .aula .step-when { margin: 0; }
+        .aula h3 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.1; margin-bottom: 12px; }
+        .aula p { color: var(--ink-soft); font-weight: 300; font-size: clamp(15px, 1.6vw, 17.5px); max-width: 62ch; }
+
+        .horario { margin-top: clamp(40px, 6vw, 64px); }
+        .horario .step-name { display: block; margin-bottom: 8px; }
+        .horario strong { font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.8vw, 32px); color: var(--cereja); line-height: 1.1; }
+
+        /* ============================================
+           TEMPLATE BASE — números no .stat da seção "quem somos" do index
+           ============================================ */
+        .template-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+        .template-grid .h-sec { margin: 16px 0 20px; }
+        .template-grid .lead + .lead { margin-top: 16px; }
+        .template-shot {
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 1282 / 991;
+            background: var(--cream-2);
+            box-shadow: 0 30px 80px -40px rgba(71, 0, 0, 0.5);
+        }
+        .template-shot img { width: 100%; height: 100%; object-fit: cover; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0 clamp(20px, 3vw, 40px);
+            margin-top: clamp(48px, 7vw, 88px);
+        }
+        .stat { padding: 22px 0 26px; border-top: 1px solid var(--line); }
+        .stat-num { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 4.2vw, 56px); line-height: 1; color: var(--cereja); font-variant-numeric: tabular-nums; }
+        .stat-cap { display: block; margin-top: 10px; font-family: var(--detail); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.45; color: var(--ink-aa); }
+
+        .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 5vw, 72px); margin-top: clamp(24px, 3vw, 32px); }
+        .extras li {
+            font-family: var(--serif);
+            font-size: clamp(18px, 2vw, 22px);
+            line-height: 1.3;
+            color: var(--ink);
+            padding-top: 18px;
+            padding-bottom: 18px;
+            border-top: 1px solid var(--line);
+        }
+        .extras li::before { top: 18px; }
+
+        /* ============================================
+           INCLUSO — mesma anatomia de .pessoa
+           ============================================ */
+        .incluso { background: var(--cream-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .incluso-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.5vw, 16px) clamp(20px, 3vw, 40px); }
+        .incluso-item { border-top: 1px solid var(--cereja); padding: 20px 0 26px; }
+        .incluso-item h3 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 8px; }
+        .incluso-item p { color: var(--ink-soft); font-weight: 300; font-size: clamp(15px, 1.6vw, 17px); max-width: 40ch; }
+
+        /* ============================================
+           AVISO — cartão claro, no desenho do bônus do kit
+           ============================================ */
+        .aviso {
+            margin-top: clamp(32px, 5vw, 56px);
+            background: var(--cream-2);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: clamp(22px, 3vw, 32px) clamp(22px, 3.4vw, 40px);
+        }
+        .aviso .label { display: block; margin-bottom: 10px; }
+        .aviso p { color: var(--ink-soft); font-weight: 300; font-size: clamp(15px, 1.6vw, 17px); }
+        .aviso strong { color: var(--ink); font-weight: 600; }
+
+        /* ============================================
+           EX-ALUNOS
+           ============================================ */
+        .exalunos { background: var(--cream-2); border-top: 1px solid var(--line); }
+        .exalunos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3vw, 40px); }
+        .exaluno-shot {
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background: var(--cream);
+            margin-bottom: 20px;
+            box-shadow: 0 30px 80px -46px rgba(71, 0, 0, 0.55);
+        }
+        .exaluno-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .exaluno h3 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 8px; }
+        .exaluno p { color: var(--ink-soft); font-weight: 300; font-size: clamp(15px, 1.6vw, 17px); }
+
+        /* ============================================
+           SELO — a pílula militar do bônus do kit
+           ============================================ */
+        .selo {
+            display: inline-block;
+            font-family: var(--detail);
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 600;
+            background: var(--olive);
+            color: var(--cloud);
+            padding: 7px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        /* ============================================
+           PÚBLICO — divisores que acendem em cereja (comportamento do .svc)
+           ============================================ */
+        .publico-grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+        .publico-grid .h-sec { margin-top: 16px; }
+        .publico-list li {
+            font-family: var(--serif);
+            font-size: clamp(19px, 2.1vw, 24px);
+            line-height: 1.25;
+            color: var(--ink);
+            padding-top: clamp(18px, 2.2vw, 24px);
+            padding-bottom: clamp(18px, 2.2vw, 24px);
+            border-top: 1px solid var(--line);
+            transition: border-color 0.35s var(--ease);
+        }
+        .publico-list li:last-child { border-bottom: 1px solid var(--line); }
+        .publico-list li:hover { border-top-color: var(--cereja); }
+        .publico-list li::before { top: clamp(18px, 2.2vw, 24px); }
+        /* "o treinamento." não quebra: na coluna estreita o "o" ficava sozinho numa linha */
+        .nowrap { white-space: nowrap; }
+
+        /* ============================================
+           AUTORAS
+           ============================================ */
+        .autoras { background: var(--cream-2); border-top: 1px solid var(--line); }
+        .autoras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+        .autoras-photo {
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 1156 / 1035;
+            background: var(--cereja);
+            box-shadow: 0 30px 80px -40px rgba(71, 0, 0, 0.5);
+        }
+        .autoras-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .autoras .h-sec { margin: 16px 0 clamp(28px, 4vw, 40px); }
+        .pessoa { border-top: 1px solid var(--cereja); padding: 20px 0 26px; }
+        .pessoa h3 { font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 8px; }
+        .pessoa p { color: var(--ink-soft); font-weight: 300; font-size: clamp(15px, 1.6vw, 17px); max-width: 46ch; }
+        .autoras .lead { margin-top: 8px; }
+        .autoras .lead strong { color: var(--cereja); font-weight: 600; }
+
+        /* ============================================
+           DEPOIMENTOS — balão cereja da galeria do index
+           ============================================ */
+        .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.6vw, 30px); align-items: start; }
+        .quote {
+            position: relative;
+            background: var(--cereja);
+            color: var(--cloud);
+            border-radius: 20px;
+            padding: clamp(44px, 4.4vw, 56px) clamp(24px, 2.8vw, 34px) clamp(24px, 2.8vw, 32px);
+            box-shadow: 0 30px 80px -50px rgba(71, 0, 0, 0.7);
+        }
+        /* aspas grandes: deixam claro de saída que quem fala é outra pessoa */
+        .quote::before {
+            content: '\201C';
+            position: absolute;
+            top: clamp(2px, 0.6vw, 10px);
+            left: clamp(14px, 1.8vw, 22px);
+            font-family: var(--serif);
+            font-size: clamp(72px, 8vw, 118px);
+            line-height: 1;
+            color: rgba(239, 238, 233, 0.2);
+            pointer-events: none;
+        }
+        /* rabicho do balão */
+        .quote::after {
+            content: '';
+            position: absolute;
+            left: clamp(30px, 3.4vw, 44px);
+            bottom: -13px;
+            width: 0;
+            height: 0;
+            border: 14px solid transparent;
+            border-right: 0;
+            border-bottom: 0;
+            border-top-color: var(--cereja);
+        }
+        .quote p { position: relative; font-family: var(--serif); font-style: italic; font-size: clamp(17px, 1.7vw, 20px); color: var(--cloud); line-height: 1.38; margin-bottom: 20px; }
+        .quote cite { font-family: var(--detail); font-style: normal; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: var(--cloud-muted); }
+
+        /* ============================================
+           OFERTA
+           ============================================ */
+        .oferta { background: var(--cream-2); border-top: 1px solid var(--line); }
+        .oferta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+        .oferta .h-sec { margin: 16px 0 20px; }
+        .oferta-list { margin-top: clamp(28px, 4vw, 40px); }
+        .oferta-list li {
+            padding: 14px 0 14px 1.1em;
+            border-top: 1px solid var(--line);
+            color: var(--ink);
+            font-size: clamp(15px, 1.6vw, 17px);
+        }
+        .oferta-list li:last-child { border-bottom: 1px solid var(--line); }
+        .oferta-list li::before { top: 14px; }
+        .oferta-list li strong { color: var(--cereja); font-weight: 600; }
+
+        .preco {
+            background: var(--cream);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: clamp(28px, 4vw, 52px);
+            box-shadow: 0 28px 60px -42px rgba(71, 0, 0, 0.55);
+        }
+        .preco .por { font-family: var(--serif); font-size: clamp(48px, 6vw, 72px); color: var(--cereja); line-height: 1; letter-spacing: -0.02em; margin: 4px 0 10px; }
+        .preco .parcelas { font-size: 15px; color: var(--ink-aa); margin-bottom: clamp(24px, 3vw, 32px); }
+        .preco .btn { width: 100%; justify-content: center; }
+        .preco .miudo { font-size: 14px; line-height: 1.55; color: var(--ink-aa); font-weight: 300; margin-top: 20px; }
+        .clube {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            font-size: 15px;
+            color: var(--ink-soft);
+            font-weight: 300;
+        }
+        .clube strong { color: var(--cereja); font-weight: 600; }
+
+        /* ============================================
+           FAQ — mesmo acordeão do index
+           ============================================ */
+        .faq { border-top: 1px solid var(--line); }
+        .faq-grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+        .faq-list { border-top: 1px solid var(--line); }
+        .faq-item { border-bottom: 1px solid var(--line); }
+        .faq-q {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            text-align: left;
+            padding: 26px 0;
+            font-family: var(--serif);
+            font-size: clamp(18px, 2.1vw, 24px);
+            color: var(--ink);
+            transition: color 0.3s var(--ease);
+        }
+        .faq-q:hover { color: var(--cereja); }
+        .faq-icon { position: relative; width: 18px; height: 18px; flex-shrink: 0; }
+        .faq-icon::before, .faq-icon::after {
+            content: ''; position: absolute; top: 50%; left: 50%;
+            background: var(--cereja);
+            transition: transform 0.4s var(--ease-out);
+        }
+        .faq-icon::before { width: 16px; height: 1.5px; transform: translate(-50%, -50%); }
+        .faq-icon::after { width: 1.5px; height: 16px; transform: translate(-50%, -50%); }
+        .faq-item.open .faq-icon::after { transform: translate(-50%, -50%) scaleY(0); }
+        .faq-a { overflow: hidden; height: 0; transition: height 0.45s var(--ease-out); }
+        .faq-a-inner { padding: 0 0 28px; max-width: 60ch; color: var(--ink-soft); font-weight: 300; font-size: 16px; }
+
+        /* ============================================
+           CTA FINAL
+           ============================================ */
+        .cta-final { position: relative; overflow: hidden; background: var(--cereja); color: var(--cloud); text-align: center; padding: clamp(90px, 14vw, 180px) 0; }
+        .cta-final .wrap { position: relative; z-index: 1; }
+        .cta-final h2 { font-size: clamp(34px, 6vw, 76px); color: var(--cloud); max-width: 16ch; margin: 0 auto 44px; }
+        .cta-final .cur { color: var(--cloud-muted); }
+        .cta-buttons { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+
+        /* ============================================
+           PATTERN — textura de fundo sutil (sobre cereja)
+           ============================================ */
+        .modo-tex {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            height: auto;
+            color: var(--cream);
+            opacity: 0.2;
+            -webkit-mask-image: linear-gradient(102deg, rgba(0,0,0,0.22) 34%, #000 46%, #000 54%, rgba(0,0,0,0.22) 66%);
+            mask-image: linear-gradient(102deg, rgba(0,0,0,0.22) 34%, #000 46%, #000 54%, rgba(0,0,0,0.22) 66%);
+            -webkit-mask-size: 220% 100%;
+            mask-size: 220% 100%;
+            animation: patShimmer 6s linear infinite;
+        }
+        /* problema: um só, sangrando no canto superior direito */
+        .problema .modo-tex { width: clamp(240px, 30vw, 460px); top: -8%; right: -6%; }
+        /* cta-final: emoldura os dois cantos opostos */
+        .cta-final .modo-tex { width: clamp(220px, 26vw, 420px); }
+        .cta-final .modo-tex--tl { top: -6%; left: -5%; transform: scale(-1, 1); }
+        .cta-final .modo-tex--br { bottom: -6%; right: -5%; }
+        @keyframes patShimmer {
+            from { -webkit-mask-position: 150% 0; mask-position: 150% 0; }
+            to   { -webkit-mask-position: -50% 0; mask-position: -50% 0; }
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer { background: var(--cream); color: var(--ink-soft); padding: 56px 0 40px; }
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+        .footer .wordmark { color: var(--cereja); }
+        .footer-nav { display: flex; gap: 28px; flex-wrap: wrap; }
+        .footer-nav a { font-family: var(--detail); font-size: 13px; letter-spacing: 0.04em; color: var(--ink-soft); font-weight: 500; transition: color 0.3s var(--ease); }
+        .footer-nav a:hover { color: var(--cereja); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 28px; }
+        .footer-bottom span { font-family: var(--detail); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-aa); }
+
+        /* ============================================
+           SCROLL REVEAL
+           ============================================ */
+        .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+        .reveal.in { opacity: 1; transform: none; }
+
+        /* Texto que se monta palavra a palavra na primeira vez que entra em cena.
+           O JS quebra o conteúdo de .rt em <span class="rt-w"><i>palavra</i></span>. */
+        .rt { --rt-step: 44ms; }
+        .rt .rt-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+        .rt .rt-w > i {
+            display: inline-block;
+            font-style: inherit;
+            font-weight: inherit;
+            transform: translateY(115%);
+            opacity: 0;
+            transition: transform 0.95s var(--ease-out), opacity 0.65s var(--ease-out);
+            transition-delay: calc(var(--i, 0) * var(--rt-step));
+        }
+        .rt.in .rt-w > i { transform: none; opacity: 1; }
+
+        /* Imagem entra em preto e branco e vira colorida ao aparecer (cortina + zoom-out) */
+        .bw img {
+            filter: grayscale(1) contrast(1.06);
+            transform: scale(1.09);
+            clip-path: inset(0 0 100% 0);
+            transition: filter 2.2s var(--ease-out) 0.35s, transform 1.8s var(--ease-out), clip-path 1.2s var(--ease-out);
+        }
+        .bw.in img { filter: grayscale(0) contrast(1); transform: none; clip-path: inset(0 0 0 0); }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .rt .rt-w > i { transform: none; opacity: 1; transition: none; }
+            .bw img, .bw.in img { filter: none; transform: none; clip-path: none; transition: none; }
+            .modo-tex { animation: none; -webkit-mask-image: none; mask-image: none; }
+            .faq-a { transition: none; }
+            html { scroll-behavior: auto; }
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; min-height: 0; }
+            .hero-media { max-width: 460px; width: 100%; max-height: none; }
+            .steps { grid-template-columns: 1fr; gap: 32px; }
+            .modelo-grid, .template-grid, .autoras-grid, .oferta-grid, .publico-grid, .faq-grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .incluso-grid, .exalunos-grid { grid-template-columns: 1fr 1fr; }
+            .quotes { grid-template-columns: 1fr; gap: 36px; }
+        }
+        @media (max-width: 640px) {
+            .erros, .extras, .incluso-grid, .exalunos-grid { grid-template-columns: 1fr; }
+            .aula { grid-template-columns: 1fr; gap: 10px; }
+            .aula .step-num, .aula .step-when { display: inline-block; vertical-align: baseline; }
+            .aula .step-num { margin: 0 12px 0 0; }
+        }
+        @media (max-width: 520px) {
+            .nav-links { left: var(--gutter); right: var(--gutter); min-width: 0; }
+            .modo-tex .mb-1 { display: none; }
+            .cta-final .modo-tex { width: clamp(180px, 50vw, 260px); }
+            .problema .modo-tex { width: clamp(200px, 60vw, 280px); }
+            .hero-actions .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================ PATTERN (ativo vetorial reutilizável) ============================================
+     Mesmo símbolo do index.html: blocos de linhas horizontais que sobem em degraus diagonais.
+     A cor vem de currentColor. -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="modoPattern" viewBox="0 0 220 200">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square">
+            <g class="mb mb-1">
+                <line x1="10" y1="184" x2="30" y2="184"/><line x1="36" y1="184" x2="46" y2="184"/>
+                <line x1="10" y1="176" x2="24" y2="176"/><line x1="30" y1="176" x2="42" y2="176"/>
+                <line x1="14" y1="168" x2="34" y2="168"/>
+            </g>
+            <g class="mb mb-2">
+                <line x1="48" y1="148" x2="92" y2="148"/>
+                <line x1="48" y1="140" x2="80" y2="140"/><line x1="86" y1="140" x2="100" y2="140"/>
+                <line x1="52" y1="132" x2="96" y2="132"/>
+                <line x1="48" y1="124" x2="88" y2="124"/>
+            </g>
+            <g class="mb mb-3">
+                <line x1="96" y1="108" x2="150" y2="108"/>
+                <line x1="96" y1="100" x2="158" y2="100"/>
+                <line x1="100" y1="92" x2="150" y2="92"/>
+                <line x1="96" y1="84" x2="160" y2="84"/>
+                <line x1="104" y1="76" x2="148" y2="76"/>
+            </g>
+            <g class="mb mb-4">
+                <line x1="150" y1="64" x2="212" y2="64"/>
+                <line x1="150" y1="56" x2="208" y2="56"/>
+                <line x1="146" y1="48" x2="212" y2="48"/>
+                <line x1="152" y1="40" x2="206" y2="40"/>
+                <line x1="150" y1="32" x2="210" y2="32"/>
+                <line x1="156" y1="24" x2="200" y2="24"/>
+            </g>
+        </g>
+    </symbol>
+</svg>
+
+<!-- ============================================ NAV ============================================ -->
+<header class="nav">
+    <div class="wrap nav-inner">
+        <a href="index.html" class="wordmark" aria-label="_modo_bim, início">_modo_<span class="b">b</span>im</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html#nossos-servicos">nossos serviços</a>
+            <a href="index.html#implementacoes">implementações</a>
+            <a href="index.html#treinamentos">treinamentos</a>
+            <a href="produtos.html">produtos</a>
+            <a href="index.html#equipe">quem somos</a>
+            <a href="index.html#faq">dúvidas</a>
+            <a href="cadastro.html" class="nav-cta">Solicite uma proposta</a>
+        </nav>
+    </div>
+</header>
+
+
+<!-- Todo CTA de compra leva ao checkout da Kiwify (task 25). Eles são marcados com
+     data-checkout para o teste achar todos: trocar o link = trocar nos três. -->
+<main id="top">
+
+    <!-- ============================================ HERO ============================================ -->
+    <section class="hero">
+        <div class="wrap hero-grid">
+            <div class="hero-copy">
+                <span class="label">Treinamento online ao vivo · Archicad</span>
+                <h1 class="display rt">BIM na Prática <em class="it">em Archicad.</em></h1>
+                <p class="lead">Em cinco sábados, você desenvolve um projeto completo em BIM, do levantamento à publicação, já usando o template exclusivo da _modo_bim.</p>
+                <ul class="hero-facts us-list">
+                    <li><strong>Início:</strong> 07 de novembro</li>
+                    <li><strong>5 sábados</strong> ao vivo</li>
+                    <li><strong>Template Base</strong> incluso</li>
+                </ul>
+                <div class="hero-actions">
+                    <a href="https://pay.kiwify.com.br/RISJnhi" class="btn btn-olive" target="_blank" rel="noopener" data-checkout>Quero minha vaga <span class="arr">→</span></a>
+                    <a href="#cronograma" class="tlink">ver o cronograma <span class="arr">→</span></a>
+                </div>
+            </div>
+            <div class="hero-media reveal">
+                <img src="img/treinamento-capa.jpg" width="1080" height="1080" alt="Arte do Treinamento BIM na Prática, da _modo_bim: ao vivo, template exclusivo e certificado" fetchpriority="high" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ PROBLEMA ============================================ -->
+    <section class="section problema on-cereja">
+        <svg class="modo-tex" viewBox="0 0 220 200" aria-hidden="true" focusable="false"><use href="#modoPattern"/></svg>
+        <div class="wrap">
+            <span class="label reveal">_o problema</span>
+            <h2 class="h-sec reveal rt">Aprender Archicad comando por comando não é o mesmo que projetar em BIM.</h2>
+            <ul class="erros us-list">
+                <li class="reveal">Você modela, mas na hora de documentar volta para o jeito antigo.</li>
+                <li class="reveal">Cada projeto começa do zero, sem um template organizado.</li>
+                <li class="reveal">As tabelas não batem com o modelo e precisam ser feitas à mão.</li>
+                <li class="reveal">Você aprendeu ferramentas soltas, mas nunca viu um projeto do início ao fim.</li>
+            </ul>
+            <p class="fecho reveal"><strong>O BIM na Prática foi feito para fechar essa lacuna:</strong> você aprende o Archicad do básico ao intermediário, mas sempre dentro do fluxo completo de um projeto, com os fundamentos de BIM que dão sentido a cada ferramenta.</p>
+        </div>
+    </section>
+
+    <!-- ============================================ PROJETO MODELO ============================================ -->
+    <section class="section modelo">
+        <div class="wrap modelo-grid">
+            <div class="reveal">
+                <span class="label">O projeto modelo</span>
+                <h2 class="h-sec rt">Uma microcasa, da arquitetura <em class="it">aos interiores.</em></h2>
+            </div>
+            <div class="modelo-text reveal">
+                <p>Ao longo do treinamento, você desenvolve junto com a gente uma microcasa no estilo Airbnb. É um projeto pequeno o bastante para caber em cinco encontros e completo o bastante para passar por todas as etapas de um projeto BIM: levantamento, modelagem, informação, documentação e publicação.</p>
+                <p>E como o projeto inclui arquitetura e interiores, você sai sabendo levar o modelo até o nível de detalhe que o seu cliente realmente vê.</p>
+                <p class="manifesto">A gente levanta uma bandeira: BIM não engessa a criatividade. Pelo contrário, quando o modelo é bem organizado, sobra tempo e liberdade para criar.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ CRONOGRAMA ============================================ -->
+    <section class="section cronograma" id="cronograma">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="label">Cronograma</span>
+                <h2 class="h-sec rt">Cinco sábados, um projeto <em class="it">do início ao fim.</em></h2>
+                <p class="lead">Aulas ao vivo pelo Google Meet, com tempo para praticar e tirar dúvidas na hora.</p>
+            </div>
+            <ol class="aulas">
+                <li class="aula reveal">
+                    <div><div class="step-num">01</div><span class="step-when">07/11 · sábado</span></div>
+                    <div>
+                        <h3>Fundamentos</h3>
+                        <p>O ponto de partida para quem nunca abriu o Archicad. Você entende o que é BIM além do software, conhece a interface, as ferramentas principais e a lógica do programa, e aprende como o Template Base _modo_bim está organizado: layers, navegador por fases, propriedades e tabelas. Ao final do dia, o projeto modelo já está configurado e pronto para começar.</p>
+                    </div>
+                </li>
+                <li class="aula reveal">
+                    <div><div class="step-num">02</div><span class="step-when">14/11 · sábado</span></div>
+                    <div>
+                        <h3>Levantamento</h3>
+                        <p>Todo projeto começa pelo que já existe. Nesta aula, você transforma as informações de partida (terreno, medidas, referências e arquivos de base) em um modelo de levantamento organizado, com níveis, eixos e referências bem definidos. É essa base sólida que evita retrabalho em todas as etapas seguintes.</p>
+                    </div>
+                </li>
+                <li class="aula reveal">
+                    <div><div class="step-num">03</div><span class="step-when">21/11 · sábado</span></div>
+                    <div>
+                        <h3>Criação</h3>
+                        <p>A aula em que o projeto ganha forma, e a prova de que dá para ser criativo em BIM. Você modela a arquitetura da microcasa (paredes, lajes, cobertura, esquadrias) e avança para os interiores: marcenaria, revestimentos, mobiliário e iluminação. Também produz detalhes de arquitetura e de interiores direto no software, mostrando que o modelo acompanha a sua intenção de projeto, e não o contrário.</p>
+                    </div>
+                </li>
+                <li class="aula reveal">
+                    <div><div class="step-num">04</div><span class="step-when">28/11 · sábado</span></div>
+                    <div>
+                        <h3>Informação &amp; Colaboração</h3>
+                        <p>Aqui o modelo deixa de ser só um desenho em 3D. Você aprende a usar classificações e propriedades para dar informação a cada elemento, extrai quantitativos e tabelas que se atualizam sozinhas e usa as vistas de controle de qualidade para revisar o modelo. Também entende como trocar informação com outras disciplinas pelo formato aberto IFC.</p>
+                    </div>
+                </li>
+                <li class="aula reveal">
+                    <div><div class="step-num">05</div><span class="step-when">05/12 · sábado</span></div>
+                    <div>
+                        <h3>Documentação &amp; Publicação</h3>
+                        <p>O fechamento do fluxo. Você monta pranchas, organiza vistas, cotas, anotações e legendas, e publica o projeto completo direto do modelo, em PDF e nos formatos que o mercado pede. Qualquer alteração no modelo atualiza a documentação, sem redesenho. Você termina o treinamento com o caminho completo, do primeiro clique à entrega.</p>
+                    </div>
+                </li>
+            </ol>
+            <div class="steps horario">
+                <div class="step reveal"><span class="step-name">Bloco 1</span><strong>10h às 12h30</strong></div>
+                <div class="step reveal"><span class="step-name">Intervalo</span><strong>12h30 às 13h30</strong></div>
+                <div class="step reveal"><span class="step-name">Bloco 2</span><strong>13h30 às 16h</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ TEMPLATE BASE ============================================ -->
+    <section class="section template" id="template">
+        <div class="wrap">
+            <div class="template-grid">
+                <div class="reveal">
+                    <span class="label">Incluso no treinamento</span>
+                    <h2 class="h-sec rt">O Template Base _modo_bim, <em class="it">uma base sólida para os seus projetos.</em></h2>
+                    <p class="lead">É a base de onde a _modo_bim sempre parte. Você aprende com ele durante as aulas, entende a lógica por trás de cada configuração e pode usá-lo nos seus projetos depois do curso.</p>
+                    <p class="lead">A gente acredita que um bom template é aquele que conversa com a realidade do seu escritório. Por isso, o Template Base foi pensado para ser entendido e adaptado por você, e não engessado.</p>
+                </div>
+                <figure class="template-shot reveal">
+                    <img src="img/template-base.jpg" width="1282" height="991" alt="Template Base da _modo_bim aberto no Archicad, com a planta de uma casa e o navegador organizado pelas fases de projeto" loading="lazy" decoding="async" />
+                </figure>
+            </div>
+            <div class="stats reveal">
+                <div class="stat"><span class="stat-num">104</span><span class="stat-cap">layers</span></div>
+                <div class="stat"><span class="stat-num">47</span><span class="stat-cap">combinações de layers</span></div>
+                <div class="stat"><span class="stat-num">80</span><span class="stat-cap">regras de sobreposição gráfica</span></div>
+                <div class="stat"><span class="stat-num">37</span><span class="stat-cap">combinações de sobreposição</span></div>
+                <div class="stat"><span class="stat-num">89</span><span class="stat-cap">itens de classificação</span></div>
+                <div class="stat"><span class="stat-num">144</span><span class="stat-cap">propriedades em 20 grupos</span></div>
+                <div class="stat"><span class="stat-num">+40</span><span class="stat-cap">tabelas configuradas</span></div>
+                <div class="stat"><span class="stat-num">1</span><span class="stat-cap">navegador organizado pelas fases de projeto</span></div>
+            </div>
+            <ul class="extras us-list reveal">
+                <li>Vistas e tabelas exclusivas para controle de qualidade do modelo.</li>
+                <li>Biblioteca de favoritos, o showroom base da _modo_bim.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============================================ INCLUSO ============================================ -->
+    <section class="section incluso">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="label">Incluso</span>
+                <h2 class="h-sec rt">O que mais <em class="it">está incluso.</em></h2>
+            </div>
+            <div class="incluso-grid">
+                <div class="incluso-item reveal"><h3>Aulas gravadas</h3><p>Cada aula fica gravada na área de membros, com os arquivos usados, disponível por 2 meses após o fim do curso.</p></div>
+                <div class="incluso-item reveal"><h3>Grupo de dúvidas</h3><p>Grupo exclusivo da turma no WhatsApp, aberto durante o curso e por mais 2 meses depois dele.</p></div>
+                <div class="incluso-item reveal"><h3>Feedback individual</h3><p>Você tem 2 meses após o curso para enviar o seu projeto modelo. A gente avalia e devolve um feedback individual sobre o que você produziu.</p></div>
+                <div class="incluso-item reveal"><h3>Certificado</h3><p>Certificado de conclusão do treinamento BIM na Prática em Archicad.</p></div>
+                <div class="incluso-item reveal"><h3>Template Base</h3><p>Uma base sólida e organizada, para usar no curso e adaptar à realidade dos seus projetos.</p></div>
+                <div class="incluso-item reveal"><h3>Projeto modelo</h3><p>Uma microcasa completa, de arquitetura e interiores, para você ter como referência.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ PÚBLICO ============================================ -->
+    <section class="section publico">
+        <div class="wrap publico-grid">
+            <div class="reveal">
+                <span class="label">Público</span>
+                <h2 class="h-sec rt">Para quem é <em class="it nowrap">o treinamento.</em></h2>
+            </div>
+            <div>
+                <ul class="publico-list us-list reveal">
+                    <li>Arquitetas e designers que querem começar a projetar em BIM com o Archicad.</li>
+                    <li>Quem já usa o Archicad, mas sente que falta método e organização nos projetos.</li>
+                    <li>Quem quer parar de começar cada projeto do zero e trabalhar com o template exclusivo da _modo_bim.</li>
+                    <li>Estudantes que querem chegar ao mercado sabendo trabalhar em BIM de verdade.</li>
+                </ul>
+                <div class="aviso reveal">
+                    <span class="label">Importante</span>
+                    <p>Para acompanhar as aulas, você precisa ter o <strong>Archicad 28</strong> instalado, com licença estudantil ou comercial. A licença não está inclusa no treinamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ AUTORAS ============================================ -->
+    <section class="section autoras">
+        <div class="wrap autoras-grid">
+            <figure class="autoras-photo reveal bw">
+                <img src="img/dayana-e-joene.jpg" width="1156" height="1035" alt="Dayana Ramos e Joene Louchard" loading="lazy" decoding="async" />
+            </figure>
+            <div>
+                <div class="reveal">
+                    <span class="label">_quem somos</span>
+                    <h2 class="h-sec rt">Quem vai <em class="it">te ensinar.</em></h2>
+                </div>
+                <div class="pessoa reveal">
+                    <h3>Dayana Ramos</h3>
+                    <p>Arquiteta, designer e especialista em BIM, com uma base metodológica sólida sobre os processos que o treinamento organiza.</p>
+                </div>
+                <div class="pessoa reveal">
+                    <h3>Joene Louchard</h3>
+                    <p>Arquiteta e designer, com experiência em projetos reais de pequeno a grande porte, trazendo a prática de escritório para cada aula.</p>
+                </div>
+                <p class="lead reveal">Juntas, fundaram em Belém do Pará a <strong>_modo_bim</strong>, uma consultoria em transformação digital para arquitetura e construção, que leva o BIM aos escritórios com método: tecnologia, pessoas e processos evoluindo juntos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ EX-ALUNOS ============================================ -->
+    <section class="section exalunos">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="label">Ex-alunos</span>
+                <h2 class="h-sec rt">O que nossos ex-alunos <em class="it">já fizeram.</em></h2>
+                <p class="lead">Projetos reais desenvolvidos em Archicad por quem passou pelos nossos treinamentos.</p>
+            </div>
+            <div class="exalunos-grid">
+                <article class="exaluno reveal">
+                    <figure class="exaluno-shot"><img src="img/exaluno-1.jpg" width="1200" height="649" alt="Modelo 3D de casa residencial desenvolvido no Archicad, com o navegador organizado por fases" loading="lazy" decoding="async" /></figure>
+                    <h3>Casa residencial</h3>
+                    <p>Projeto de arquitetura modelado em BIM, com o navegador organizado por fases até o executivo.</p>
+                </article>
+                <article class="exaluno reveal">
+                    <figure class="exaluno-shot"><img src="img/exaluno-2.jpg" width="1200" height="716" alt="Modelo 3D de restauro de chalé desenvolvido no Archicad" loading="lazy" decoding="async" /></figure>
+                    <h3>Restauro de chalé</h3>
+                    <p>Levantamento físico transformado em modelo BIM, com controle de qualidade e quadro de danos.</p>
+                </article>
+                <article class="exaluno reveal">
+                    <figure class="exaluno-shot"><img src="img/exaluno-3.jpg" width="1200" height="792" alt="Modelo 3D de interiores de consultório desenvolvido no Archicad, com marcenaria, revestimentos e mobiliário" loading="lazy" decoding="async" /></figure>
+                    <h3>Interiores de consultório</h3>
+                    <p>Marcenaria, revestimentos e mobiliário modelados em BIM, com layout técnico, pontos elétricos e hidráulicos saindo do mesmo modelo.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ DEPOIMENTOS ============================================ -->
+    <section class="section depoimentos">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="label">Depoimentos</span>
+                <h2 class="h-sec rt">O que dizem <em class="it">nossos alunos.</em></h2>
+            </div>
+            <div class="quotes">
+                <blockquote class="quote reveal">
+                    <p>Antes de fazer o curso, o BIM parecia uma realidade muito distante. O treinamento abriu os meus olhos para entender que, na verdade, ele é o presente e o futuro das construções. Aprendemos que BIM não se resume a softwares, mas está ligado a fluxos, processos, gestão! É o tipo de conhecimento que gostaria de ter adquirido antes.</p>
+                    <cite>Aluno(a) do Treinamento BIM</cite>
+                </blockquote>
+                <blockquote class="quote reveal">
+                    <p>Muito satisfeita com os conteúdos e com o conhecimento em BIM. Através do curso foi possível ter uma melhor noção do processo projetual na prática, desde a concepção até a real execução.</p>
+                    <cite>Aluno(a) do Treinamento BIM</cite>
+                </blockquote>
+                <blockquote class="quote reveal">
+                    <p>Meninas vocês arrasam, assistir as aulas de vocês me inspirou muito em colocar em prática tudo o que eu aprendi e evoluir no meu aprendizado e desenvolvimento. Sucesso!</p>
+                    <cite>Aluno(a) do Treinamento BIM</cite>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ OFERTA ============================================ -->
+    <section class="section oferta" id="oferta">
+        <div class="wrap oferta-grid">
+            <div class="reveal">
+                <span class="label">A oferta</span>
+                <h2 class="h-sec rt">BIM na Prática <em class="it">em Archicad.</em></h2>
+                <p class="lead">Turma com início em 07 de novembro, aos sábados, ao vivo.</p>
+                <ul class="oferta-list us-list">
+                    <li>5 aulas ao vivo de 5 horas cada</li>
+                    <li>Template Base _modo_bim completo</li>
+                    <li>Projeto modelo: microcasa com arquitetura e interiores</li>
+                    <li>Aulas gravadas e arquivos por 2 meses após o curso</li>
+                    <li>Grupo de dúvidas no WhatsApp por 2 meses após o curso</li>
+                    <li>Feedback individual do seu projeto modelo</li>
+                    <li>Certificado de conclusão</li>
+                </ul>
+            </div>
+            <div class="preco reveal">
+                <span class="selo">Vagas limitadas</span>
+                <p class="por">R$ 710,00</p>
+                <p class="parcelas">ou parcelado em até 12x no cartão</p>
+                <a href="https://pay.kiwify.com.br/RISJnhi" class="btn btn-olive" target="_blank" rel="noopener" data-checkout>Garantir minha vaga <span class="arr">→</span></a>
+                <p class="miudo">Pagamento seguro pela Kiwify. Após a compra, você recebe por e-mail o acesso à área de membros e o convite para o grupo da turma.</p>
+                <p class="clube">Está no _bim_club? Com o cupom exclusivo da comunidade, você ganha <strong>15% de desconto</strong> e o treinamento sai por R$ 603,50.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ FAQ ============================================ -->
+    <section class="section faq" id="faq">
+        <div class="wrap faq-grid">
+            <div class="reveal">
+                <span class="label">FAQ</span>
+                <h2 class="h-sec" style="margin-top:16px;">Perguntas <em class="it">frequentes.</em></h2>
+            </div>
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <button class="faq-q" aria-expanded="false">Preciso já saber Archicad? <span class="faq-icon"></span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Não precisa. O treinamento vai do básico ao intermediário, começando pela interface e pelas ferramentas principais do Archicad.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" aria-expanded="false">Preciso ter o Archicad instalado? <span class="faq-icon"></span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Sim. Você precisa do Archicad 28 instalado, com licença estudantil ou comercial. A licença não está inclusa no treinamento.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" aria-expanded="false">E se eu não puder participar de alguma aula ao vivo? <span class="faq-icon"></span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Todas as aulas ficam gravadas na área de membros. E sempre disponibilizamos o arquivo do ponto em que a última aula terminou, para você recuperar a aula perdida e chegar à próxima no mesmo ponto da turma. Qualquer dúvida, é só chamar no grupo.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" aria-expanded="false">Por quanto tempo tenho acesso às gravações e ao grupo? <span class="faq-icon"></span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Até 2 meses após o fim do curso.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" aria-expanded="false">Como funciona o feedback individual? <span class="faq-icon"></span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Depois do curso, você tem 2 meses para desenvolver e enviar o seu projeto modelo. A gente avalia o que você produziu e devolve um feedback individual.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" aria-expanded="false">O template fica comigo depois do curso? <span class="faq-icon"></span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Sim. Você pode usar o Template Base nos seus projetos, mas é proibido vender, comercializar ou distribuir o arquivo. A nossa recomendação é que você vá adaptando o template à realidade do seu escritório. E fique de olho nos próximos lançamentos da _modo_bim: vamos lançar packs para diferentes áreas que complementam o Template Base, para você montar um template com os recursos que fazem sentido para você.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-q" aria-expanded="false">Tem certificado? <span class="faq-icon"></span></button>
+                    <div class="faq-a"><div class="faq-a-inner">Sim. O certificado de conclusão é enviado por e-mail após o fim do treinamento.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ FINAL CTA ============================================ -->
+    <section class="cta-final">
+        <svg class="modo-tex modo-tex--tl" viewBox="0 0 220 200" aria-hidden="true" focusable="false"><use href="#modoPattern"/></svg>
+        <svg class="modo-tex modo-tex--br" viewBox="0 0 220 200" aria-hidden="true" focusable="false"><use href="#modoPattern"/></svg>
+        <div class="wrap">
+            <h2 class="reveal rt">Seu próximo projeto já pode nascer em BIM.<span class="cur">_</span></h2>
+            <div class="cta-buttons reveal">
+                <a href="https://pay.kiwify.com.br/RISJnhi" class="btn btn-cream" target="_blank" rel="noopener" data-checkout>Quero minha vaga <span class="arr">→</span></a>
+                <a href="produtos.html" class="btn btn-ghost-light">ver outros produtos <span class="arr">→</span></a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============================================ FOOTER ============================================ -->
+<footer class="footer">
+    <div class="wrap">
+        <div class="footer-top">
+            <a href="index.html" class="wordmark">_modo_<span class="b">b</span>im</a>
+            <nav class="footer-nav">
+                <a href="index.html#nossos-servicos">nossos serviços</a>
+                <a href="index.html#implementacoes">implementações</a>
+                <a href="index.html#treinamentos">treinamentos</a>
+                <a href="produtos.html">produtos</a>
+                <a href="index.html#equipe">quem somos</a>
+                <a href="cadastro.html">proposta</a>
+                <a href="lista-espera.html">lista de espera</a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <span>belém · pará · brasil</span>
+            <span>© <span id="year"></span> _modo_bim</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ============================================ MENU HAMBÚRGUER ============================================ */
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const closeMenu = () => {
+        navLinks.classList.remove('open');
+        navToggle.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+    };
+    navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = navLinks.classList.toggle('open');
+        navToggle.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('click', (e) => {
+        if (navLinks.classList.contains('open') && !navLinks.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+    /* ============================================ FAQ ACCORDION ============================================ */
+    document.querySelectorAll('.faq-item').forEach(item => {
+        const q = item.querySelector('.faq-q');
+        const a = item.querySelector('.faq-a');
+        q.addEventListener('click', () => {
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(other => {
+                if (other !== item) {
+                    other.classList.remove('open');
+                    other.querySelector('.faq-a').style.height = '0px';
+                    other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+                }
+            });
+            if (isOpen) {
+                item.classList.remove('open');
+                a.style.height = '0px';
+                q.setAttribute('aria-expanded', 'false');
+            } else {
+                item.classList.add('open');
+                a.style.height = a.firstElementChild.offsetHeight + 'px';
+                q.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    /* ============================================ SCROLL REVEAL + TEXTO QUE SE MONTA ============================================ */
+    /* Mesmo splitReveal do index: quebra .rt em palavras animáveis, preservando <em> e <span>. */
+    function splitReveal(root) {
+        let i = 0;
+        (function walk(node) {
+            [...node.childNodes].forEach(child => {
+                if (child.nodeType === Node.TEXT_NODE) {
+                    if (!child.nodeValue.trim()) return;
+                    const frag = document.createDocumentFragment();
+                    child.nodeValue.split(/(\s+)/).forEach(part => {
+                        if (!part) return;
+                        if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+                        const piece = document.createElement('span');
+                        piece.className = 'rt-w';
+                        piece.style.setProperty('--i', i++);
+                        const inner = document.createElement('i');
+                        inner.textContent = part;
+                        piece.appendChild(inner);
+                        frag.appendChild(piece);
+                    });
+                    node.replaceChild(frag, child);
+                } else if (child.nodeType === Node.ELEMENT_NODE && child.tagName !== 'BR') {
+                    walk(child);
+                }
+            });
+        })(root);
+    }
+    if (!reducedMotion) document.querySelectorAll('.rt').forEach(splitReveal);
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal, .rt').forEach(el => io.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -37,16 +37,39 @@ test('os blocos revelam ao entrar em cena', async ({ page }) => {
     await expect(page.locator('.reveal.in')).toHaveCount(total);
 });
 
-test('a vitrine tem três produtos, o kit primeiro', async ({ page }) => {
-    await expect(page.locator('.prod-card')).toHaveCount(3);
+test('a vitrine tem quatro produtos, o treinamento primeiro', async ({ page }) => {
+    await expect(page.locator('.prod-card')).toHaveCount(4);
     await expect(page.locator('.prod-card').first()).toHaveClass(/prod-card--media/);
+    await expect(page.locator('.prod-card').first()).toHaveAttribute('href', 'treinamento.html');
 });
 
-/* Task 23 — o card do kit tem a capa do kit. Desde a task 24 são dois cards com capa. */
+/* Task 25 — o treinamento, com a arte quadrada sem corte. */
+test('o card do treinamento mostra a arte quadrada e abre a página, na mesma aba', async ({ page }) => {
+    const card = page.locator('a.prod-card--media[href="treinamento.html"]');
+    await expect(card).toHaveCount(1);
+    await expect(card).not.toHaveAttribute('target', /.+/);
+    await expect(card).not.toHaveClass(/prod-card--flip/);
+    await expect(card.locator('.prod-tag')).toContainText('R$ 710');
+
+    const capa = card.locator('img');
+    await expect(capa).toHaveAttribute('src', 'img/treinamento-capa.jpg');
+    await capa.scrollIntoViewIfNeeded();
+    await expect.poll(() => capa.evaluate((img) => img.complete && img.naturalWidth)).toBe(1080);
+    const moldura = await card.locator('.prod-media').boundingBox();
+    expect(Math.abs(moldura.width - moldura.height)).toBeLessThanOrEqual(1);
+
+    await capa.click();
+    await page.waitForURL('**/treinamento.html');
+    await expect(page.locator('h1')).toContainText('BIM na Prática');
+});
+
+/* Task 23 — o card do kit tem a capa do kit. Desde a task 25 são três cards com capa,
+   e o do kit ficou com a capa à direita. */
 test('o card do kit mostra a capa e aponta para kit.html, na mesma aba', async ({ page }) => {
-    await expect(page.locator('a.prod-card--media')).toHaveCount(2);
+    await expect(page.locator('a.prod-card--media')).toHaveCount(3);
     const card = page.locator('a.prod-card--media[href="kit.html"]');
     await expect(card).toHaveCount(1);
+    await expect(card).toHaveClass(/prod-card--flip/);
     await expect(card).toHaveAttribute('href', 'kit.html');
     await expect(card).not.toHaveAttribute('target', /.+/);
 
@@ -65,11 +88,11 @@ test('clicar na capa abre a página do kit', async ({ page }) => {
     await expect(page.locator('h1')).toContainText('Os erros de um projeto BIM');
 });
 
-/* Task 24 — o conversor gratuito, com a capa do outro lado. */
+/* Task 24 — o conversor gratuito. Desde a task 25 a capa volta para a esquerda. */
 test('o card do conversor BCF mostra a capa e abre a ferramenta', async ({ page }) => {
     const card = page.locator('a.prod-card--media[href="bcf-para-pdf.html"]');
     await expect(card).toHaveCount(1);
-    await expect(card).toHaveClass(/prod-card--flip/);
+    await expect(card).not.toHaveClass(/prod-card--flip/);
     await expect(card.locator('.prod-tag')).toContainText('Gratuito');
 
     const capa = card.locator('img');
