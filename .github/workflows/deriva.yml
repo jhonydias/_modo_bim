@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 5
     steps:
       # Histórico completo: o commit no ar pode ser antigo.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
