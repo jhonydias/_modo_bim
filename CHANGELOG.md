@@ -7,6 +7,16 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ## 2026-12-14
 
+### Site atrás dos testes: GitHub Pages via Actions e check:deploy (task 30) · `.github/workflows/site.yml` (novo), `.github/workflows/testes.yml`, `scripts/check-deploy.mjs` (merge do `chore/check-deploy`), `package.json`, `README.md`
+- **Merge do branch `chore/check-deploy`** (`a851050`): `npm run check:deploy` confere o site publicado (robots, sitemap, 404, canonical/OG/JSON-LD, fontes e imagens servidas, e o Lighthouse quando não é `--rapido`).
+- **`check-deploy.mjs` atualizado:** as listas fixas da task 21 (4 URLs no sitemap, 5 páginas) davam reprovação falsa depois do kit, do BCF e do treinamento. Agora o esperado sai do repositório: o número de `<loc>` do `sitemap.xml` e todos os `.html` da raiz, menos o `404.html`. Contra `modobim.com.br`: 8 páginas, 7 URLs, 60 arquivos referenciados, tudo certo.
+- **Workflow `site`:** testa (`check:endpoint` + unitários), espera o backend quando o push mexeu nele (até o `check:deriva` ficar verde, no máximo 30 min), monta o artefato só com o que é site e publica com `deploy-pages`. Depois roda o `check:deploy --rapido` no domínio, com até 4 tentativas por causa do cache do CDN.
+  - Teste vermelho não publica mais.
+  - `script/Code.gs`, `tests/`, `docs/`, `scripts/` e o `CHANGELOG.md` deixam de ficar acessíveis no domínio.
+- **`testes.yml`** passa a rodar só em PR; no push o `site.yml` já faz o mesmo gate.
+- **README:** a seção do Pages, que mandava escolher o branch `main` e citava a URL `modo-bim-cadastro`, descreve o fluxo novo (item 4 da task 31).
+- **Falta, com o dono do repo:** trocar Settings → Pages → Source para **GitHub Actions** antes do push deste workflow.
+
 ### Deploy do backend pelo GitHub Actions (task 28) · `.github/workflows/backend.yml` (novo), `scripts/lib/backend.mjs`, `README.md`
 - **Workflow `backend`:** push no `master` que muda `script/Code.gs`, `script/appsscript.json`, `.clasp.json` ou `.claspignore` (ou `workflow_dispatch`). Dois jobs:
   - `verificar`, sem aprovação: `check:endpoint`, unitários e `check:deriva`. Se o backend no ar já é o do `master` (deploy local antes do push), termina sem publicar e sem pedir aprovação, para não gastar versão do limite de 200.

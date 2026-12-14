@@ -53,15 +53,18 @@ No topo do `Code.gs`, há um objeto `CONFIG` — só ajuste se quiser:
 > Este passo só é necessário **uma vez**, ou ao trocar de projeto Apps Script. Publicações normais
 > do backend não mudam a URL — veja abaixo.
 
-### 8. Subir no GitHub Pages
-1. Crie um repositório público no GitHub: `modo-bim-cadastro` (ou outro nome).
-2. Faça upload do `index.html` para a raiz do repo.
-3. Vá em **Settings → Pages** do repositório.
-4. Em **Source**, escolha **Deploy from a branch** → `main` → `/ (root)` → **Save**.
-5. Aguarde 1-2 minutos. A URL será:
-   ```
-   https://[seu-usuario].github.io/modo-bim-cadastro/
-   ```
+### 8. GitHub Pages (desde a task 30)
+O site é o repositório `jhonydias/_modo_bim`, branch `master`, no domínio próprio
+<https://modobim.com.br> (arquivo `CNAME` e domínio configurado em **Settings → Pages**).
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions.** Não use mais
+   "Deploy from a branch": ele publica o repositório inteiro (inclusive `script/Code.gs`, `tests/`
+   e `docs/`) e não espera os testes.
+2. Quem publica é o workflow `site` (`.github/workflows/site.yml`): testes → espera o backend, se o
+   push mexeu nele → monta o artefato só com HTML, `img/`, `fonts/`, `js/`, `CNAME`, `robots.txt`,
+   `sitemap.xml`, `favicon.svg` e `og-image.png` → publica → `npm run check:deploy -- --rapido`.
+3. Arquivo novo na raiz que precise ir para o ar entra na lista do passo "Montar o site" do
+   `site.yml`. O `check:deploy` acusa referência quebrada.
 
 ---
 
@@ -123,7 +126,8 @@ Pré-requisitos (uma vez por máquina):
 > resolveu. Se precisar publicar pelo editor, use **Gerenciar implantações → ✏️ → Nova versão**.
 
 **Se editar o `index.html` ou outra página:**
-- Apenas faça commit/push no GitHub — o Pages atualiza sozinho em ~1 min.
+- Faça commit/push no GitHub. O workflow `site` testa, publica (~2 min) e confere o domínio.
+  Teste vermelho = nada vai para o ar.
 
 **Comandos disponíveis:**
 
@@ -135,6 +139,8 @@ Pré-requisitos (uma vez por máquina):
 | `npm run login` / `npm run whoami` | login do clasp **deste projeto** / qual conta está logada |
 | `npm run pull` | traz do Apps Script o código que está no ar, para comparar com o repo |
 | `npm run check:endpoint` | falha se alguma página HTML voltar a ter a URL escrita dentro |
+| `npm run check:deriva` | confere se o backend no ar é o do `master` |
+| `npm run check:deploy` | confere o site publicado (`-- --rapido` pula o Lighthouse; `-- --url <endereço>` para outro domínio) |
 
 ---
 

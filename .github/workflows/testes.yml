@@ -1,19 +1,16 @@
 # Testes automatizados da task 19.
 #
-# Roda a cada push na master e a cada PR aberto (ou atualizado) contra a master.
+# Roda a cada PR aberto (ou atualizado) contra a master. O push na master não
+# passa mais por aqui desde a task 30: o site.yml roda os mesmos unitários como
+# gate antes de publicar, e repetir seria gastar runner à toa.
 # Só os UNITÁRIOS: são determinísticos, não precisam de browser e terminam em
 # segundos. O E2E fica de fora de propósito — exige baixar Chromium e WebKit
 # (centenas de MB por execução) e o smoke faz um GET no endpoint de produção.
 # Para rodá-lo aqui um dia, ver o bloco comentado no fim deste arquivo.
-#
-# O site é servido pelo GitHub Pages a partir da raiz do repositório; o Pages
-# ignora a pasta .github, então este arquivo não vai para o ar.
 
 name: testes
 
 on:
-  push:
-    branches: [master]
   pull_request:
     branches: [master]
 

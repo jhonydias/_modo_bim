@@ -17,9 +17,20 @@
  * Lighthouse local, que é o mesmo motor da parte de laboratório do PSI.
  */
 import { execSync } from 'node:child_process';
-import { readFileSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/* O que se espera no ar sai do próprio repositório (task 30): o número de URLs do
+   sitemap.xml local e as páginas .html da raiz. Antes eram listas fixas da task 21
+   (4 URLs, 5 páginas) que ficaram para trás quando entraram kit, BCF e treinamento. */
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const LOCS_ESPERADAS = (readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8').match(/<loc>/g) || []).length;
+const PAGINAS = readdirSync(RAIZ)
+    .filter((f) => f.endsWith('.html') && f !== '404.html')
+    .sort()
+    .map((f) => (f === 'index.html' ? '/' : '/' + f));
 
 /* ────────────────────────────── argumentos ────────────────────────────── */
 
@@ -91,7 +102,7 @@ async function bloco_A_arquivos() {
     else {
         conferir(sitemap.status === 200, 'GET /sitemap.xml responde 200', `(veio ${sitemap.status})`);
         const locs = [...sitemap.corpo.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-        conferir(locs.length === 4, 'sitemap lista 4 URLs', `(listou ${locs.length})`);
+        conferir(locs.length === LOCS_ESPERADAS, `sitemap lista as ${LOCS_ESPERADAS} URLs do sitemap.xml do repo`, `(listou ${locs.length})`);
         /* `every` sobre lista vazia devolve true: sem esta guarda, um sitemap que
            não existe passaria nas duas checagens abaixo e daria falso conforto. */
         conferir(locs.length > 0 && !sitemap.corpo.includes('contrato'),
@@ -133,7 +144,6 @@ async function bloco_A_arquivos() {
 async function bloco_B_identidade() {
     titulo('B · identidade das páginas (canonical, OG, JSON-LD)');
 
-    const PAGINAS = ['/', '/cadastro.html', '/contrato.html', '/lista-espera.html', '/produtos.html'];
     for (const p of PAGINAS) {
         const r = await buscar(BASE + p);
         const nome = p === '/' ? 'index' : p.replace(/^\/|\.html$/g, '');
@@ -177,7 +187,6 @@ async function bloco_C_assets() {
     console.log(`  mais passou perto na task 21 foi o @font-face não entrar em três páginas:`);
     console.log(`  o site rodou inteiro no fallback Georgia/Arial e as capturas pareciam certas.${FIM}`);
 
-    const PAGINAS = ['/', '/cadastro.html', '/contrato.html', '/lista-espera.html', '/produtos.html'];
     const referenciados = new Set();
 
     for (const p of PAGINAS) {

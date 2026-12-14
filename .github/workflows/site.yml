@@ -1,0 +1,139 @@
+# Task 30: o site só vai para o ar depois dos testes.
+#
+# Antes, o Pages publicava direto do branch ("Deploy from a branch"): todo push no master
+# ia para o ar, mesmo com o testes.yml vermelho, e o repositório inteiro ficava servido no
+# domínio (script/Code.gs, tests/, docs/, CHANGELOG.md...). Agora:
+#
+#   testar → (se o push mexeu no backend) esperar o backend no ar bater com o master
+#          → montar o artefato SÓ com o que é site → publicar → check:deploy no domínio
+#
+# Pré-requisito, feito pelo dono do repositório ANTES do primeiro push deste arquivo:
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# O domínio próprio continua configurado no próprio Pages (o CNAME vai no artefato também).
+
+name: site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push depois do outro: vale o último. A publicação em si não é cortada no meio
+# (o deploy-pages substitui a anterior inteira).
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Conferir a fonte única do endpoint
+        run: npm run check:endpoint
+
+      - name: Testes unitários
+        run: npm run test:unit -- --reporter=github-actions --reporter=default
+
+  # Regra do projeto: o backend sai antes do front que depende dele. Se este push mudou
+  # o que sobe para o Apps Script, espera o workflow `backend` publicar (ou o deploy local
+  # que já foi feito antes do push) até o check:deriva ficar verde.
+  backend:
+    runs-on: ubuntu-latest
+    needs: testar
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Esperar o backend, se ele mudou
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          ARQUIVOS="script/Code.gs script/appsscript.json"
+          if [ "${{ github.event_name }}" != "push" ] || ! git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
+            echo "Sem um 'antes' para comparar; só confiro a deriva uma vez."
+            node scripts/check-deriva.mjs || echo "::warning::Backend no ar diferente do master; publicando o site mesmo assim."
+            exit 0
+          fi
+          if git diff --quiet "$ANTES" "$GITHUB_SHA" -- $ARQUIVOS; then
+            echo "Este push não mexeu no backend."
+            exit 0
+          fi
+          for i in $(seq 1 30); do
+            if node scripts/check-deriva.mjs; then exit 0; fi
+            echo "Backend ainda não publicado (tentativa $i/30). Aprove o workflow backend; nova conferência em 60 s."
+            sleep 60
+          done
+          echo "::error::O backend deste push não foi publicado em 30 min. O site não sobe sem ele: aprove o workflow backend e rode este workflow de novo."
+          exit 1
+
+  publicar:
+    runs-on: ubuntu-latest
+    needs: [testar, backend]
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Lista fechada: só o que o navegador pede. Arquivo novo na raiz que precise ir
+      # para o ar entra aqui (o check:deploy acusa referência quebrada).
+      - name: Montar o site
+        run: |
+          mkdir -p _site
+          cp *.html CNAME robots.txt sitemap.xml favicon.svg og-image.png _site/
+          cp -r img fonts js _site/
+          echo "Arquivos no artefato: $(find _site -type f | wc -l)"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  conferir:
+    runs-on: ubuntu-latest
+    needs: publicar
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # O CDN do Pages guarda até 10 min: um sitemap recém-mudado pode demorar a aparecer.
+      # Sem Lighthouse aqui (--rapido); a régua de performance roda à mão.
+      - name: check:deploy no domínio
+        run: |
+          for i in 1 2 3 4; do
+            if node scripts/check-deploy.mjs --rapido; then exit 0; fi
+            [ "$i" -lt 4 ] && { echo "Nova tentativa em 2 min (cache do CDN)."; sleep 120; }
+          done
+          exit 1
