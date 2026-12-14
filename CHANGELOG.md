@@ -18,6 +18,18 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ---
 
+## 2026-12-14
+
+### Sistema interno (substituto do Notion): requisitos e design · `docs/superpowers/specs/` (novos)
+- **`2026-12-14-sistema-interno-requisitos.md`:** o prompt de 12/12 com o levantamento do Notion (39 bancos, fórmulas, views e portal BIM Brain), guardado como referência.
+- **`2026-12-14-sistema-interno-design.md`:** o design aprovado em conversa.
+  - **Arquitetura:** front estático em repositório privado, servido pelo Cloudflare Pages em `sistema.modobim.com.br`; Apps Script como API; uma planilha Google por base, mais uma planilha separada para dados sensíveis; arquivos e vídeos no Drive com compartilhamento por e-mail; login com Google.
+  - **Fases:** F0 Fundação a F6 Desligamento, com a migração feita por fase.
+  - **Decisões:** horas de "Day e Joe" contam inteiras para cada uma; cronômetro com tabela de apontamentos; o Notion de cada parte vira só leitura quando ela entra no ar; desconto de novembro pela data do lead, com o preço congelado ao apresentar o mapa.
+- O sistema vai morar num repositório próprio. Estes arquivos mudam para lá quando ele for criado.
+
+---
+
 ## 2026-10-17
 
 ### Treinamento BIM na Prática em Archicad: página de produto no padrão do site (task 25) · `treinamento.html` (novo), `produtos.html`, `sitemap.xml`, `img/` (5 novas), `tests/e2e/`
