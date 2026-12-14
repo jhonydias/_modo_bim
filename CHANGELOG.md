@@ -7,6 +7,9 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ## 2026-12-14
 
+### Atualizações do Dependabot (task 31) · `.github/workflows/`, `package.json`, `package-lock.json`
+- Merge dos 5 primeiros PRs, todos com unitários e E2E verdes: `actions/checkout` 4 → 7 (#3), `actions/upload-pages-artifact` 3 → 5 (#4), `actions/deploy-pages` 4 → 5 (#6), `actions/upload-artifact` 4 → 7 (#8) e 6 dependências de desenvolvimento minor/patch (#7). Os dois do Pages entraram em sequência. O workflow `site` do último merge (`de70d35`) ficou verde nos cinco jobs, e o site segue no ar.
+
 ### Correção: publicação do site em dois jobs (task 30) · `.github/workflows/site.yml`
 - Na primeira execução, `testar` e `backend` passaram, mas o `deploy-pages` falhou com "No artifacts named github-pages were found", embora o artefato (13 MB) tenha subido. O upload e o deploy estavam no mesmo job; agora são dois (`montar` e `publicar`), como no gv-wedding e no exemplo oficial. Saiu o `configure-pages`, que não era necessário. Até esta correção, o site no ar continuou sendo a última publicação feita direto do branch.
 
