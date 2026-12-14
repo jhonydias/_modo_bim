@@ -105,7 +105,7 @@ jobs:
           cp -r img fonts js _site/
           echo "Arquivos no artefato: $(find _site -type f | wc -l)"
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
