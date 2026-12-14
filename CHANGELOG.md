@@ -5,6 +5,19 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ---
 
+## 2026-12-14
+
+### Deploy do backend seguro, versionado e com rollback (task 27) · `scripts/lib/backend.mjs` (novo), `scripts/deploy.mjs`, `scripts/rollback.mjs` (novo), `script/Code.gs`, `.claspignore`, `.gitignore`, `package.json`, `README.md`, `tests/unit/`
+- **Guardas de git no `npm run deploy`:** recusa antes de chamar o clasp quando o branch não é o `master`, quando há mudança fora de commit em `script/`, `.clasp.json` ou `.claspignore`, ou quando o clone está atrás (ou divergente) do `origin/master`. Commits locais ainda sem push passam, com aviso. Motivo: o `clasp push --force` subia a cópia local, e havia três clones do repo na máquina, um deles 55 commits atrás.
+- **Versão ligada ao commit:** o deploy gera `script/Build.gs` com `BUILD = { commit, commitCompleto, data, branch }`, liberado no `.claspignore`, ignorado pelo git e apagado no fim, mesmo em erro. O `doGet` passa a devolver `build` (`null` nas versões antigas). A descrição da versão virou `prod01 · <sha> · <data UTC>`, e cada deploy cria a tag anotada `backend-v<n>` no commit publicado.
+- **Conferência no ar:** depois do deploy, GET no endpoint (até 5 tentativas). Só termina verde se o commit no ar for o publicado.
+- **Rollback:** `npm run versoes` lista as versões; `npm run rollback -- <n>` aponta a mesma implantação para a versão `<n>` (`clasp deploy -i <ID> -V <n>`), sem versão nova e sem mexer no git, e confere no ar pelo commit da tag quando ela existe.
+- **`scripts/lib/backend.mjs`:** `DEPLOYMENT_ID`, chamada do clasp, leitura do git e as funções puras, comuns ao deploy e ao rollback. O clasp agora lança erro em vez de encerrar o processo, para o `Build.gs` ser sempre apagado. `config.test.js` passou a ler o `DEPLOYMENT_ID` desse arquivo.
+- **Testes:** `tests/unit/deploy.backend.test.js` (novo) cobre guardas, leitura da versão, descrição, `Build.gs` + `doGet` no mesmo contexto, conferência e argumento do rollback. Unitários: 329 → **356**.
+- **Tasks 28 a 31 abertas** para os próximos passos da pipeline: deploy do backend pelo GitHub Actions, detecção de deriva, site atrás dos testes (Pages via Actions + `check:deploy`) e ajustes menores.
+
+---
+
 ## 2026-10-17
 
 ### Treinamento BIM na Prática em Archicad: página de produto no padrão do site (task 25) · `treinamento.html` (novo), `produtos.html`, `sitemap.xml`, `img/` (5 novas), `tests/e2e/`

@@ -37,11 +37,12 @@ describe('js/config.js', () => {
         expect(url).not.toContain('/dev');
     });
 
-    it('a URL bate com o DEPLOYMENT_ID de scripts/deploy.mjs', () => {
+    it('a URL bate com o DEPLOYMENT_ID de scripts/lib/backend.mjs', () => {
         // O deploy.mjs se recusa a rodar quando diverge; aqui a descoberta é antecipada.
-        const deploy = ler('scripts/deploy.mjs');
+        // Desde a task 27 o ID vive em scripts/lib/backend.mjs, comum ao deploy e ao rollback.
+        const deploy = ler('scripts/lib/backend.mjs');
         const id = deploy.match(/const DEPLOYMENT_ID = '([^']+)'/)?.[1];
-        expect(id, 'DEPLOYMENT_ID não encontrado em scripts/deploy.mjs').toBeTruthy();
+        expect(id, 'DEPLOYMENT_ID não encontrado em scripts/lib/backend.mjs').toBeTruthy();
         expect(lerConfig().ENDPOINT_URL).toContain(id);
     });
 });

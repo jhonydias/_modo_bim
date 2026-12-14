@@ -5,3 +5,5 @@
 **/**
 !Code.gs
 !appsscript.json
+# Carimbo do deploy (task 27): gerado pelo npm run deploy e apagado no fim.
+!Build.gs

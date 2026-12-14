@@ -74,8 +74,27 @@ npm run deploy
 ```
 
 Só isso. O script publica o `Code.gs` do repositório e reimplanta **sempre a mesma implantação**,
-então **a URL não muda** e nenhum HTML precisa ser tocado. Ao final ele confere que o ID publicado
-bate com o de `js/config.js` e avisa se não bater.
+então **a URL não muda** e nenhum HTML precisa ser tocado. Desde a task 27 ele também:
+
+1. **Recusa publicar** fora do `master`, com mudança não commitada em `script/` (ou em `.clasp.json` /
+   `.claspignore`), ou quando o clone está atrás do `origin/master`. O que vai para o ar é sempre um
+   commit. Commits locais ainda sem push são permitidos, com aviso: o backend sai antes do push do
+   front que depende dele.
+2. **Carimba a versão:** gera `script/Build.gs` com o commit (o arquivo sobe para o Apps Script e é
+   apagado no fim; nunca vai para o git), descreve a versão como `prod01 · <sha> · <data UTC>` e
+   cria a tag `backend-v<n>` no commit. A tag sobe com `git push --follow-tags`.
+3. **Confere no ar:** o GET no endpoint passa a devolver `build: { commit, commitCompleto, data, branch }`,
+   e o deploy só termina verde se o commit no ar for o publicado.
+
+**Para voltar uma versão:**
+
+```bash
+npm run versoes          # lista as versões do projeto
+npm run rollback -- 12   # produção passa a rodar a versão 12, na mesma URL
+```
+
+O rollback não mexe no git: o próximo `npm run deploy` publica o `master` de novo. Para manter o
+rollback, reverta o commit problemático antes do próximo deploy.
 
 Pré-requisitos (uma vez por máquina):
 
@@ -98,7 +117,9 @@ Pré-requisitos (uma vez por máquina):
 
 | comando | o que faz |
 |---|---|
-| `npm run deploy` | publica `script/Code.gs` na implantação fixa (URL estável) |
+| `npm run deploy` | publica `script/Code.gs` na implantação fixa (URL estável), com guardas de git, tag e conferência no ar |
+| `npm run versoes` | lista as versões do Apps Script |
+| `npm run rollback -- <n>` | aponta a implantação fixa para a versão `<n>` já existente |
 | `npm run login` / `npm run whoami` | login do clasp **deste projeto** / qual conta está logada |
 | `npm run pull` | traz do Apps Script o código que está no ar, para comparar com o repo |
 | `npm run check:endpoint` | falha se alguma página HTML voltar a ter a URL escrita dentro |

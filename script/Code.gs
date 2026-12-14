@@ -325,6 +325,9 @@ function doGet(e) {
         status: 'ok',
         service: '_modo_bim',
         forms: Object.keys(FORMS),
+        // Carimbo do deploy (task 27): script/Build.gs, gerado pelo npm run deploy,
+        // define BUILD com o commit publicado. Versões anteriores não têm o arquivo.
+        build: typeof BUILD === 'undefined' ? null : BUILD,
         timestamp: new Date().toISOString()
     });
 }

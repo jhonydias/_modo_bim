@@ -8,6 +8,8 @@
     "login": "clasp -A .clasprc.json login",
     "whoami": "clasp -A .clasprc.json login --status",
     "deploy": "node scripts/deploy.mjs",
+    "rollback": "node scripts/rollback.mjs",
+    "versoes": "clasp -A .clasprc.json versions",
     "pull": "clasp -A .clasprc.json pull",
     "check:endpoint": "node scripts/check-endpoint.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",

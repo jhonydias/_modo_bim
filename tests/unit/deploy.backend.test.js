@@ -1,0 +1,157 @@
+/* Task 27 — deploy seguro, versionado e com rollback.
+ *
+ * Só as funções puras de scripts/lib/backend.mjs e o doGet com o carimbo.
+ * Nada aqui chama git, clasp ou rede.
+ */
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { loadGas, respostaJson } from './helpers/loadGas.js';
+import {
+    BRANCH_DE_PRODUCAO,
+    avaliarGit,
+    conferirBuild,
+    descricaoDaVersao,
+    gerarBuildGs,
+    lerVersao,
+    lerVersaoPedida
+} from '../../scripts/lib/backend.mjs';
+
+const ler = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
+
+const SHA = '0123456789abcdef0123456789abcdef01234567';
+const DATA = new Date('2026-12-14T17:30:45.000Z');
+const limpo = { branch: BRANCH_DE_PRODUCAO, sujos: [], contemOrigin: true, adiante: [] };
+
+describe('avaliarGit (guardas do item 1)', () => {
+    it('master limpo e em dia com o origin: publica sem aviso', () => {
+        expect(avaliarGit(limpo)).toEqual({ erros: [], avisos: [] });
+    });
+
+    it('recusa fora do master', () => {
+        const { erros } = avaliarGit({ ...limpo, branch: 'task-21-performance-seo' });
+        expect(erros).toHaveLength(1);
+        expect(erros[0]).toContain('task-21-performance-seo');
+    });
+
+    it('recusa mudança fora de commit em script/ e lista os arquivos', () => {
+        const { erros } = avaliarGit({ ...limpo, sujos: [' M script/Code.gs', '?? script/Novo.gs'] });
+        expect(erros).toHaveLength(1);
+        expect(erros[0]).toContain('script/Code.gs');
+        expect(erros[0]).toContain('script/Novo.gs');
+    });
+
+    it('recusa clone atrasado ou divergente do origin', () => {
+        const { erros } = avaliarGit({ ...limpo, contemOrigin: false });
+        expect(erros).toHaveLength(1);
+        expect(erros[0]).toMatch(/git pull/);
+    });
+
+    it('commits à frente do origin só geram aviso (backend sai antes do push do front)', () => {
+        const r = avaliarGit({ ...limpo, adiante: ['abc1234 feat: x'] });
+        expect(r.erros).toEqual([]);
+        expect(r.avisos[0]).toContain('abc1234 feat: x');
+        expect(r.avisos[0]).toContain('--follow-tags');
+    });
+
+    it('acumula todos os motivos de recusa de uma vez', () => {
+        const { erros } = avaliarGit({ branch: 'x', sujos: [' M script/Code.gs'], contemOrigin: false, adiante: [] });
+        expect(erros).toHaveLength(3);
+    });
+});
+
+describe('lerVersao', () => {
+    it('lê o número do "@n." que o clasp 2.4 imprime', () => {
+        expect(lerVersao('Created version 12.\n- AKfycbyABC @12.\n')).toBe(12);
+    });
+
+    it('aceita a saída sem o ponto final e com CRLF', () => {
+        expect(lerVersao('- AKfycbyABC @7\r\n')).toBe(7);
+    });
+
+    it('cai no "Created version" se o eco da implantação faltar', () => {
+        expect(lerVersao('Created version 31.')).toBe(31);
+    });
+
+    it('devolve null quando não há número', () => {
+        expect(lerVersao('erro qualquer')).toBeNull();
+        expect(lerVersao(undefined)).toBeNull();
+    });
+});
+
+describe('descricaoDaVersao', () => {
+    it('deploy: prod01 · sha · data UTC', () => {
+        expect(descricaoDaVersao({ commit: 'abc1234', data: DATA })).toBe('prod01 · abc1234 · 2026-12-14 17:30 UTC');
+    });
+
+    it('rollback: diz para qual versão voltou', () => {
+        expect(descricaoDaVersao({ data: DATA, rollbackPara: 12 })).toBe('prod01 · rollback para v12 · 2026-12-14 17:30 UTC');
+    });
+});
+
+describe('gerarBuildGs + doGet (item 2)', () => {
+    it('sem Build.gs, o doGet responde build: null', () => {
+        const r = respostaJson(loadGas().doGet({}));
+        expect(r.status).toBe('ok');
+        expect(r.build).toBeNull();
+    });
+
+    it('com Build.gs no mesmo projeto, o doGet devolve o carimbo', () => {
+        const gas = loadGas();
+        // Arquivos .gs do mesmo projeto dividem o escopo global, como scripts
+        // separados no mesmo contexto do vm.
+        gas.avaliar(gerarBuildGs({ commit: 'abc1234', commitCompleto: SHA, data: DATA, branch: 'master' }));
+        const r = respostaJson(gas.doGet({}));
+        expect(r.build).toEqual({ commit: 'abc1234', commitCompleto: SHA, data: DATA.toISOString(), branch: 'master' });
+    });
+
+    it('o carimbo não quebra os formulários (forms continua igual)', () => {
+        const gas = loadGas();
+        gas.avaliar(gerarBuildGs({ commit: 'abc1234', commitCompleto: SHA, data: DATA, branch: 'master' }));
+        expect(respostaJson(gas.doGet({})).forms).toEqual(['orcamento', 'cadastro', 'lista-espera', 'bcf-pdf']);
+    });
+});
+
+describe('conferirBuild', () => {
+    const resposta = (build) => ({ status: 'ok', build });
+
+    it('ok quando o commit no ar é o publicado (completo ou curto)', () => {
+        expect(conferirBuild(resposta({ commit: 'abc1234', commitCompleto: SHA, data: 'x' }), SHA).ok).toBe(true);
+        expect(conferirBuild(resposta({ commit: '0123456', data: 'x' }), SHA).ok).toBe(true);
+    });
+
+    it('falha e diz os dois commits quando difere', () => {
+        const r = conferirBuild(resposta({ commit: 'fffffff', commitCompleto: 'f'.repeat(40), data: 'x' }), SHA);
+        expect(r.ok).toBe(false);
+        expect(r.motivo).toContain('fffffff');
+        expect(r.motivo).toContain('0123456');
+    });
+
+    it('versão anterior à task 27: falha marcada como semCarimbo', () => {
+        expect(conferirBuild(resposta(null), SHA)).toMatchObject({ ok: false, semCarimbo: true });
+    });
+
+    it('resposta que não é do doGet: falha', () => {
+        expect(conferirBuild({ success: false }, SHA).ok).toBe(false);
+        expect(conferirBuild(null, SHA).ok).toBe(false);
+    });
+});
+
+describe('lerVersaoPedida (item 4)', () => {
+    it('aceita inteiro positivo', () => {
+        expect(lerVersaoPedida(['12'])).toBe(12);
+    });
+
+    it.each([[[]], [['0']], [['-3']], [['v12']], [['1.5']]])('recusa %j com instrução de uso', (argv) => {
+        expect(() => lerVersaoPedida(argv)).toThrow(/npm run rollback -- <n>/);
+    });
+});
+
+describe('Build.gs: sobe para o Apps Script, nunca para o git', () => {
+    it('.claspignore libera Build.gs', () => {
+        expect(ler('.claspignore')).toMatch(/^!Build\.gs$/m);
+    });
+
+    it('.gitignore ignora script/Build.gs', () => {
+        expect(ler('.gitignore')).toMatch(/^\/script\/Build\.gs$/m);
+    });
+});
