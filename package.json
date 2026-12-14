@@ -12,6 +12,7 @@
     "versoes": "clasp -A .clasprc.json versions",
     "pull": "clasp -A .clasprc.json pull",
     "check:endpoint": "node scripts/check-endpoint.mjs",
+    "check:deriva": "node scripts/check-deriva.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "build:images": "node scripts/build-images.mjs",
     "serve": "http-server . -p 4173 -c-1 --silent",

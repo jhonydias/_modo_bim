@@ -7,7 +7,9 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { loadGas, respostaJson } from './helpers/loadGas.js';
 import {
+    ARQUIVOS_NO_APPS_SCRIPT,
     BRANCH_DE_PRODUCAO,
+    avaliarDeriva,
     avaliarGit,
     conferirBuild,
     descricaoDaVersao,
@@ -143,6 +145,36 @@ describe('lerVersaoPedida (item 4)', () => {
 
     it.each([[[]], [['0']], [['-3']], [['v12']], [['1.5']]])('recusa %j com instrução de uso', (argv) => {
         expect(() => lerVersaoPedida(argv)).toThrow(/npm run rollback -- <n>/);
+    });
+});
+
+describe('avaliarDeriva (task 29)', () => {
+    const build = { commit: 'abc1234', commitCompleto: SHA, data: '2026-12-14T17:56:00.000Z' };
+
+    it('ok quando os arquivos do backend no commit do ar são iguais aos do master', () => {
+        expect(avaliarDeriva({ build, commitExiste: true, arquivosDiferentes: [] }).nivel).toBe('ok');
+    });
+
+    it('erro, listando os arquivos, quando o master andou no backend sem deploy', () => {
+        const r = avaliarDeriva({ build, commitExiste: true, arquivosDiferentes: ['script/Code.gs'] });
+        expect(r.nivel).toBe('erro');
+        expect(r.mensagem).toContain('script/Code.gs');
+        expect(r.mensagem).toContain('npm run deploy');
+    });
+
+    it('erro quando o commit do ar não existe no repositório', () => {
+        const r = avaliarDeriva({ build, commitExiste: false, arquivosDiferentes: [] });
+        expect(r.nivel).toBe('erro');
+        expect(r.mensagem).toContain('abc1234');
+    });
+
+    it('só aviso para versão sem carimbo (anterior à task 27)', () => {
+        expect(avaliarDeriva({ build: null, commitExiste: false, arquivosDiferentes: [] }).nivel).toBe('aviso');
+    });
+
+    it('compara exatamente o que o .claspignore deixa subir', () => {
+        const liberados = ler('.claspignore').split(/\r?\n/).filter((l) => l.startsWith('!')).map((l) => 'script/' + l.slice(1));
+        expect(liberados.filter((f) => f !== 'script/Build.gs').sort()).toEqual([...ARQUIVOS_NO_APPS_SCRIPT].sort());
     });
 });
 

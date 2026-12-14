@@ -24,6 +24,9 @@ export const BRANCH_DE_PRODUCAO = 'master';
 /** O que, se estiver diferente do commit, faria o Apps Script receber código fora do git. */
 export const CAMINHOS_DO_BACKEND = ['script', '.clasp.json', '.claspignore'];
 
+/** O que de fato sobe para o Apps Script (ver .claspignore), sem contar o Build.gs. */
+export const ARQUIVOS_NO_APPS_SCRIPT = ['script/Code.gs', 'script/appsscript.json'];
+
 /** Gerado no deploy, apagado no fim. Ignorado pelo git, liberado no .claspignore. */
 export const BUILD_GS = join(RAIZ, 'script', 'Build.gs');
 
@@ -121,6 +124,34 @@ export function conferirBuild(resposta, commitEsperado) {
         return { ok: false, motivo: `No ar está o commit ${resposta.build.commit}; o esperado era ${commitEsperado.slice(0, 7)}.` };
     }
     return { ok: true, motivo: `No ar: commit ${resposta.build.commit}, publicado em ${resposta.build.data}.` };
+}
+
+/**
+ * Task 29: o backend no ar corresponde ao master?
+ * O deploy carimba o HEAD, que pode ser um commit que não mexeu no backend;
+ * por isso a pergunta é se os ARQUIVOS no commit do ar são iguais aos do master.
+ * @param {{ build: object|null, commitExiste: boolean, arquivosDiferentes: string[] }} estado
+ * @returns {{ nivel: 'ok'|'aviso'|'erro', mensagem: string }}
+ */
+export function avaliarDeriva({ build, commitExiste, arquivosDiferentes }) {
+    if (!build) {
+        return { nivel: 'aviso', mensagem: 'A versão no ar não tem carimbo de build (anterior à task 27). Rode npm run deploy.' };
+    }
+    if (!commitExiste) {
+        return {
+            nivel: 'erro',
+            mensagem: `O commit no ar (${build.commit}) não existe no repositório: foi publicado de um commit que nunca chegou ao GitHub.`
+        };
+    }
+    if (arquivosDiferentes.length) {
+        return {
+            nivel: 'erro',
+            mensagem:
+                `O backend no ar (commit ${build.commit}, ${build.data}) difere do ${BRANCH_DE_PRODUCAO} em: ` +
+                arquivosDiferentes.join(', ') + '. Falta rodar npm run deploy (ou o ar está à frente do repo).'
+        };
+    }
+    return { nivel: 'ok', mensagem: `Backend no ar (commit ${build.commit}, ${build.data}) igual ao ${BRANCH_DE_PRODUCAO}.` };
 }
 
 /** `npm run rollback -- 12` → 12. Lança erro legível para qualquer outra coisa. */

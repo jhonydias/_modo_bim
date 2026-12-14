@@ -7,6 +7,13 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ## 2026-12-14
 
+### Detecção de deriva do backend (task 29) · `scripts/check-deriva.mjs` (novo), `.github/workflows/deriva.yml` (novo), `scripts/lib/backend.mjs`, `package.json`, `tests/unit/deploy.backend.test.js`
+- **`npm run check:deriva`:** lê o `build` do `doGet` e compara o `Code.gs` e o `appsscript.json` daquele commit com os do `origin/master`. Falha quando o `master` mudou o backend sem deploy, ou quando o commit no ar nunca chegou ao GitHub; versão sem carimbo só gera aviso. Compara arquivos, e não "último commit do backend", porque o deploy carimba o HEAD, que pode ser um commit só de docs (caso da versão 15, `32e108f`).
+- **Workflow `deriva`:** todo dia às 08:00 de Brasília, mais `workflow_dispatch` e uma execução quando o próprio script muda. Só leitura (um GET e git), sem `npm ci`. O GitHub desliga agendamento de repo público sem commit há 60 dias: reativar em Actions → deriva.
+- **Testes:** `avaliarDeriva` (5 casos, incluindo a paridade da lista de arquivos com o `.claspignore`). Unitários: 356 → **361**.
+- Primeira execução local: backend no ar (commit `32e108f`) igual ao `master`.
+- **Deploy real da task 27:** versão 15 publicada, tag `backend-v15` no GitHub.
+
 ### Deploy do backend seguro, versionado e com rollback (task 27) · `scripts/lib/backend.mjs` (novo), `scripts/deploy.mjs`, `scripts/rollback.mjs` (novo), `script/Code.gs`, `.claspignore`, `.gitignore`, `package.json`, `README.md`, `tests/unit/`
 - **Guardas de git no `npm run deploy`:** recusa antes de chamar o clasp quando o branch não é o `master`, quando há mudança fora de commit em `script/`, `.clasp.json` ou `.claspignore`, ou quando o clone está atrás (ou divergente) do `origin/master`. Commits locais ainda sem push passam, com aviso. Motivo: o `clasp push --force` subia a cópia local, e havia três clones do repo na máquina, um deles 55 commits atrás.
 - **Versão ligada ao commit:** o deploy gera `script/Build.gs` com `BUILD = { commit, commitCompleto, data, branch }`, liberado no `.claspignore`, ignorado pelo git e apagado no fim, mesmo em erro. O `doGet` passa a devolver `build` (`null` nas versões antigas). A descrição da versão virou `prod01 · <sha> · <data UTC>`, e cada deploy cria a tag anotada `backend-v<n>` no commit publicado.
@@ -15,10 +22,6 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 - **`scripts/lib/backend.mjs`:** `DEPLOYMENT_ID`, chamada do clasp, leitura do git e as funções puras, comuns ao deploy e ao rollback. O clasp agora lança erro em vez de encerrar o processo, para o `Build.gs` ser sempre apagado. `config.test.js` passou a ler o `DEPLOYMENT_ID` desse arquivo.
 - **Testes:** `tests/unit/deploy.backend.test.js` (novo) cobre guardas, leitura da versão, descrição, `Build.gs` + `doGet` no mesmo contexto, conferência e argumento do rollback. Unitários: 329 → **356**.
 - **Tasks 28 a 31 abertas** para os próximos passos da pipeline: deploy do backend pelo GitHub Actions, detecção de deriva, site atrás dos testes (Pages via Actions + `check:deploy`) e ajustes menores.
-
----
-
-## 2026-12-14
 
 ### Sistema interno (substituto do Notion): requisitos e design · `docs/superpowers/specs/` (novos)
 - **`2026-12-14-sistema-interno-requisitos.md`:** o prompt de 12/12 com o levantamento do Notion (39 bancos, fórmulas, views e portal BIM Brain), guardado como referência.

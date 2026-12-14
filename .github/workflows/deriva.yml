@@ -1,0 +1,48 @@
+# Task 29: o backend no ar ainda corresponde ao master?
+#
+# Uma vez por dia, lê o `build` que o doGet devolve (task 27) e compara o Code.gs e o
+# appsscript.json daquele commit com os do master. Fica vermelho (e o GitHub manda
+# e-mail) quando alguém commitou no backend e não publicou, ou publicou de um commit
+# que nunca chegou ao GitHub. Só leitura: um GET no endpoint e git.
+#
+# O GitHub DESLIGA workflow agendado de repositório público sem commit há 60 dias.
+# Se este workflow sumir das execuções, reative em Actions → deriva → Enable workflow.
+
+name: deriva
+
+on:
+  schedule:
+    # 11:00 UTC = 08:00 em Brasília.
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+  # Mudou a própria verificação: roda uma vez para provar que funciona no runner.
+  push:
+    branches: [master]
+    paths:
+      - .github/workflows/deriva.yml
+      - scripts/check-deriva.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deriva
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Histórico completo: o commit no ar pode ser antigo.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Sem npm ci: o script só usa módulos nativos do Node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Backend no ar contra o master
+        run: node scripts/check-deriva.mjs
