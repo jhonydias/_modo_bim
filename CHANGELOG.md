@@ -7,6 +7,9 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ## 2026-12-14
 
+### Correção: publicação do site em dois jobs (task 30) · `.github/workflows/site.yml`
+- Na primeira execução, `testar` e `backend` passaram, mas o `deploy-pages` falhou com "No artifacts named github-pages were found", embora o artefato (13 MB) tenha subido. O upload e o deploy estavam no mesmo job; agora são dois (`montar` e `publicar`), como no gv-wedding e no exemplo oficial. Saiu o `configure-pages`, que não era necessário. Até esta correção, o site no ar continuou sendo a última publicação feita direto do branch.
+
 ### Ajustes menores da pipeline (task 31) · `.github/workflows/testes.yml`, `.github/dependabot.yml` (novo)
 - **E2E no CI:** job `E2E (Chromium)` no `testes.yml`, só em PR: instala só o Chromium, roda o mesmo filtro do `npm run test:e2e` (sem `@live`, `--retries=1`) e sobe o relatório do Playwright como artefato quando falha. O WebKit continua na rodada local. Referência local: 171/171 em 5,6 min.
 - **Dependabot:** mensal. Actions num grupo próprio; npm num PR só, só minor/patch. Ficam de fora os majors e o `@google/clasp`, cuja atualização mexe no deploy.

@@ -86,16 +86,13 @@ jobs:
           echo "::error::O backend deste push não foi publicado em 30 min. O site não sobe sem ele: aprove o workflow backend e rode este workflow de novo."
           exit 1
 
-  publicar:
+  # Montar e publicar em jobs separados, como no gv-wedding e no exemplo oficial: com o
+  # upload e o deploy-pages no mesmo job, o deploy não achou o artefato recém-enviado
+  # ("No artifacts named github-pages were found", primeira execução em 14/12/2026).
+  montar:
     runs-on: ubuntu-latest
     needs: [testar, backend]
-    timeout-minutes: 15
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -108,12 +105,21 @@ jobs:
           cp -r img fonts js _site/
           echo "Arquivos no artefato: $(find _site -type f | wc -l)"
 
-      - uses: actions/configure-pages@v5
-
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
+  publicar:
+    runs-on: ubuntu-latest
+    needs: montar
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
 
