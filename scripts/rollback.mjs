@@ -16,6 +16,7 @@ import {
     descricaoDaVersao,
     git,
     gitOk,
+    lerDeploy,
     lerVersaoPedida,
     urlDoEndpoint
 } from './lib/backend.mjs';
@@ -44,13 +45,14 @@ console.log(`Versão pedida: ${versao}` + (commitDaTag ? ` (tag ${tag}, commit $
 
 let saida;
 try {
-    saida = clasp('deploy', '-i', DEPLOYMENT_ID, '-V', String(versao), '-d', descricaoDaVersao({ data: new Date(), rollbackPara: versao }));
+    saida = clasp('--json', 'deploy', '-i', DEPLOYMENT_ID, '-V', String(versao), '-d', descricaoDaVersao({ data: new Date(), rollbackPara: versao }));
 } catch (e) {
     falhar(e.message);
 }
 console.log(saida);
 
-if (!saida.includes(DEPLOYMENT_ID) || !saida.includes(`@${versao}`)) {
+const publicado = lerDeploy(saida);
+if (!publicado || publicado.deploymentId !== DEPLOYMENT_ID || publicado.versionNumber !== versao) {
     falhar(`O clasp não confirmou ${DEPLOYMENT_ID} @${versao} na saída acima. Confira em Implantar → Gerenciar implantações.`);
 }
 console.log(`\n✓ Produção agora roda a versão ${versao}. A URL não mudou:\n  ${url}`);

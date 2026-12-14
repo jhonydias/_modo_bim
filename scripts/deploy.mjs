@@ -28,7 +28,7 @@ import {
     gerarBuildGs,
     git,
     gitOk,
-    lerVersao,
+    lerDeploy,
     urlDoEndpoint
 } from './lib/backend.mjs';
 
@@ -70,18 +70,20 @@ let versao;
 try {
     writeFileSync(BUILD_GS, gerarBuildGs({ commit, commitCompleto, data: agora, branch: estado.branch }));
     clasp('push', '--force');
-    const saida = clasp('deploy', '-i', DEPLOYMENT_ID, '-d', descricao);
+    // --json (clasp 3): { deploymentId, versionNumber, description }, sem depender do texto.
+    const saida = clasp('--json', 'deploy', '-i', DEPLOYMENT_ID, '-d', descricao);
     console.log(saida);
 
-    // O clasp ecoa o ID da implantação publicada. Se vier outro, uma
+    // O clasp devolve o ID da implantação publicada. Se vier outro, uma
     // implantação nova foi criada e o front está apontando para a antiga.
-    if (!saida.includes(DEPLOYMENT_ID)) {
+    const publicado = lerDeploy(saida);
+    if (!publicado || publicado.deploymentId !== DEPLOYMENT_ID) {
         throw new Error(
             'O clasp não confirmou o ID esperado na saída acima.\n' +
                 '  Confira em Implantar → Gerenciar implantações se a URL continua ' + url
         );
     }
-    versao = lerVersao(saida);
+    versao = publicado.versionNumber;
 } catch (e) {
     rmSync(BUILD_GS, { force: true });
     falhar(e.message);

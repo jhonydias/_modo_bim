@@ -1,7 +1,7 @@
 /**
  * Peças comuns ao deploy e ao rollback do backend Apps Script (tasks 20 e 27).
  *
- * As funções puras (avaliarGit, lerVersao, descricaoDaVersao, gerarBuildGs,
+ * As funções puras (avaliarGit, lerDeploy, descricaoDaVersao, gerarBuildGs,
  * conferirBuild, lerVersaoPedida) não tocam em disco, rede nem processo:
  * são elas que os testes unitários cobrem. As demais (git, clasp,
  * urlDoEndpoint, conferirNoAr) são a casca que fala com o mundo.
@@ -72,14 +72,29 @@ export function avaliarGit({ branch, sujos, contemOrigin, adiante }) {
 }
 
 /**
- * Número da versão publicada, a partir da saída do `clasp deploy` (2.4.x):
- *   "Created version 12.\n- AKfyc... @12."
- * @returns {number | null}
+ * Implantação e versão publicadas, a partir da saída do `clasp --json deploy` (3.x):
+ *   { "deploymentId": "AKfyc...", "versionNumber": 17, "description": "..." }
+ * Se o JSON não vier (spinner misturado, versão diferente do clasp), cai no texto:
+ *   3.x  "Deployed AKfyc... @17"
+ *   2.x  "Created version 17.\n- AKfyc... @17."
+ * @returns {{ deploymentId: string, versionNumber: number } | null}
  */
-export function lerVersao(saida) {
+export function lerDeploy(saida) {
     const texto = String(saida || '');
-    const m = texto.match(/@(\d+)\.?\s*$/m) || texto.match(/Created version (\d+)/i);
-    return m ? Number(m[1]) : null;
+    const inicio = texto.indexOf('{');
+    const fim = texto.lastIndexOf('}');
+    if (inicio >= 0 && fim > inicio) {
+        try {
+            const j = JSON.parse(texto.slice(inicio, fim + 1));
+            if (j.deploymentId && Number.isInteger(j.versionNumber)) {
+                return { deploymentId: j.deploymentId, versionNumber: j.versionNumber };
+            }
+        } catch {
+            /* segue para o texto */
+        }
+    }
+    const m = texto.match(/(?:Deployed|Redeployed|-)\s+(AKfyc[\w-]+)\s+@(\d+)/);
+    return m ? { deploymentId: m[1], versionNumber: Number(m[2]) } : null;
 }
 
 /** "2026-12-14 17:30 UTC" */
@@ -208,6 +223,7 @@ export function clasp(...args) {
     if (!existsSync(AUTH)) {
         throw new Error(`Sem login deste projeto (${AUTH}).\n  Rode npm run login e entre com a conta dona do Apps Script.`);
     }
+    const comando = args.find((a) => !a.startsWith('-')) || args[0];
     args = ['-A', AUTH, ...args];
     console.log('\n$ clasp ' + args.join(' '));
     try {
@@ -220,7 +236,7 @@ export function clasp(...args) {
     } catch {
         // O clasp já imprimiu o próprio erro em stderr. Aqui só o checklist de setup.
         throw new Error(
-            'O comando clasp ' + args[2] + ' falhou. Checklist de setup:\n' +
+            'O comando clasp ' + comando + ' falhou. Checklist de setup:\n' +
                 '  1. npm install\n' +
                 '  2. Apps Script API ligada em https://script.google.com/home/usersettings\n' +
                 '  3. npm run login  (login deste projeto, com a conta dona do script)\n' +

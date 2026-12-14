@@ -7,6 +7,14 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ## 2026-12-14
 
+### clasp 2.4.2 → 3.4.1 (task 31) · `package.json`, `package-lock.json`, `scripts/lib/backend.mjs`, `scripts/deploy.mjs`, `scripts/rollback.mjs`, `.github/dependabot.yml`, `README.md`, `tests/unit/deploy.backend.test.js`
+- `@google/clasp` fixo em **3.4.1**, a mesma versão do gv-wedding.
+- **Deploy e rollback leem `clasp --json deploy`** (`deploymentId` e `versionNumber`) em vez do texto. `lerVersao` virou `lerDeploy`, que confere também o ID da implantação. Se o JSON não vier, ainda entende o texto do clasp 3 (`Deployed <id> @n`) e do 2.4.
+- **Comandos renomeados:** `npm run whoami` usa `show-authorized-user`, e `npm run versoes` usa `list-versions`. A mensagem de erro do `clasp()` passou a nomear o comando certo quando há flag global.
+- **Conferido antes da troca, só leitura:** o clasp 3 lê o `.clasprc.json` no formato antigo, igual ao secret do CI; o `status` sobe só `Code.gs` e `appsscript.json`; `list-versions` e `list-deployments` respondem.
+- **Dependabot:** o `@google/clasp` sai da lista de ignorados (continua sem majors).
+- Testes: `lerDeploy` com 6 casos. Unitários: 361 → **363**.
+
 ### Atualizações do Dependabot (task 31) · `.github/workflows/`, `package.json`, `package-lock.json`
 - Merge dos 5 primeiros PRs, todos com unitários e E2E verdes: `actions/checkout` 4 → 7 (#3), `actions/upload-pages-artifact` 3 → 5 (#4), `actions/deploy-pages` 4 → 5 (#6), `actions/upload-artifact` 4 → 7 (#8) e 6 dependências de desenvolvimento minor/patch (#7). Os dois do Pages entraram em sequência. O workflow `site` do último merge (`de70d35`) ficou verde nos cinco jobs, e o site segue no ar.
 

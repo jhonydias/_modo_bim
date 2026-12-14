@@ -120,6 +120,11 @@ Pré-requisitos (uma vez por máquina):
    logada na máquina não derruba o deploy com `403 The caller does not have permission`.
    `npm run whoami` mostra com qual conta o projeto está logado.
 
+O projeto usa o **clasp 3** (`@google/clasp` 3.4.1, versão exata no `package.json`). O deploy e o
+rollback leem a saída `--json` dele (`deploymentId` e `versionNumber`). Ele aceita o `.clasprc.json` no
+formato antigo (`token` + `oauth2ClientSettings`) e no novo (`tokens.default`), então o secret
+`CLASPRC_JSON` vale nos dois.
+
 > ⚠️ **Nunca use "Implantar → Nova implantação" no editor.** O trecho `AKfyc...` da URL é o **ID da
 > implantação**, não o da versão: criar uma implantação nova gera uma **URL nova** e quebra os três
 > formulários até alguém editar o `js/config.js`. Foi exatamente esse o problema que a task 20

@@ -14,7 +14,7 @@ import {
     conferirBuild,
     descricaoDaVersao,
     gerarBuildGs,
-    lerVersao,
+    lerDeploy,
     lerVersaoPedida
 } from '../../scripts/lib/backend.mjs';
 
@@ -61,22 +61,34 @@ describe('avaliarGit (guardas do item 1)', () => {
     });
 });
 
-describe('lerVersao', () => {
-    it('lê o número do "@n." que o clasp 2.4 imprime', () => {
-        expect(lerVersao('Created version 12.\n- AKfycbyABC @12.\n')).toBe(12);
+describe('lerDeploy', () => {
+    const ID = 'AKfycbyABC-123_x';
+
+    it('lê o JSON do `clasp --json deploy` (clasp 3)', () => {
+        const saida = JSON.stringify({ deploymentId: ID, versionNumber: 17, description: 'prod01 · abc' }, null, 2);
+        expect(lerDeploy(saida)).toEqual({ deploymentId: ID, versionNumber: 17 });
     });
 
-    it('aceita a saída sem o ponto final e com CRLF', () => {
-        expect(lerVersao('- AKfycbyABC @7\r\n')).toBe(7);
+    it('acha o JSON mesmo com texto do spinner em volta', () => {
+        const saida = `- Deploying project...\n{\n  "deploymentId": "${ID}",\n  "versionNumber": 18\n}\r\n`;
+        expect(lerDeploy(saida)).toEqual({ deploymentId: ID, versionNumber: 18 });
     });
 
-    it('cai no "Created version" se o eco da implantação faltar', () => {
-        expect(lerVersao('Created version 31.')).toBe(31);
+    it('cai no texto do clasp 3 sem --json: "Deployed <id> @n"', () => {
+        expect(lerDeploy(`Deployed ${ID} @19\n`)).toEqual({ deploymentId: ID, versionNumber: 19 });
     });
 
-    it('devolve null quando não há número', () => {
-        expect(lerVersao('erro qualquer')).toBeNull();
-        expect(lerVersao(undefined)).toBeNull();
+    it('cai no texto do clasp 2.4: "- <id> @n."', () => {
+        expect(lerDeploy(`Created version 12.\n- ${ID} @12.\n`)).toEqual({ deploymentId: ID, versionNumber: 12 });
+    });
+
+    it('JSON sem número de versão (implantação @HEAD) não serve', () => {
+        expect(lerDeploy(JSON.stringify({ deploymentId: ID }))).toBeNull();
+    });
+
+    it('devolve null quando não há deploy na saída', () => {
+        expect(lerDeploy('erro qualquer')).toBeNull();
+        expect(lerDeploy(undefined)).toBeNull();
     });
 });
 
