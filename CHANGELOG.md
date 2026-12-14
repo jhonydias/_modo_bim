@@ -7,6 +7,12 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ## 2026-12-14
 
+### Ajustes menores da pipeline (task 31) · `.github/workflows/testes.yml`, `.github/dependabot.yml` (novo)
+- **E2E no CI:** job `E2E (Chromium)` no `testes.yml`, só em PR: instala só o Chromium, roda o mesmo filtro do `npm run test:e2e` (sem `@live`, `--retries=1`) e sobe o relatório do Playwright como artefato quando falha. O WebKit continua na rodada local. Referência local: 171/171 em 5,6 min.
+- **Dependabot:** mensal. Actions num grupo próprio; npm num PR só, só minor/patch. Ficam de fora os majors e o `@google/clasp`, cuja atualização mexe no deploy.
+- **clasp 2.4.2 → 3: adiado.** Validar exige um deploy real, e o `deploy.mjs` depende da saída do `clasp deploy` para achar a versão. Fica para uma janela combinada (ver task 31).
+- README do Pages: feito na task 30.
+
 ### Site atrás dos testes: GitHub Pages via Actions e check:deploy (task 30) · `.github/workflows/site.yml` (novo), `.github/workflows/testes.yml`, `scripts/check-deploy.mjs` (merge do `chore/check-deploy`), `package.json`, `README.md`
 - **Merge do branch `chore/check-deploy`** (`a851050`): `npm run check:deploy` confere o site publicado (robots, sitemap, 404, canonical/OG/JSON-LD, fontes e imagens servidas, e o Lighthouse quando não é `--rapido`).
 - **`check-deploy.mjs` atualizado:** as listas fixas da task 21 (4 URLs no sitemap, 5 páginas) davam reprovação falsa depois do kit, do BCF e do treinamento. Agora o esperado sai do repositório: o número de `<loc>` do `sitemap.xml` e todos os `.html` da raiz, menos o `404.html`. Contra `modobim.com.br`: 8 páginas, 7 URLs, 60 arquivos referenciados, tudo certo.

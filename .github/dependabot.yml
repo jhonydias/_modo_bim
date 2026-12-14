@@ -1,0 +1,29 @@
+# Task 31: atualizações automáticas, com pouco barulho.
+# - Actions: mensal. As versões de actions/* mudam raramente e quebram fácil quando
+#   ficam muito para trás (runtime de Node removido do runner).
+# - npm: mensal e num PR só. Ficam de fora o @google/clasp (atualização tem task própria:
+#   o deploy lê a saída dele) e majors, que pedem leitura de changelog.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore(ci)"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      dev:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "@google/clasp"
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    open-pull-requests-limit: 2

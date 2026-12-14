@@ -58,27 +58,40 @@ jobs:
       - name: Testes unitários
         run: npm run test:unit -- --reporter=github-actions --reporter=default
 
-# ----------------------------------------------------------------------------
-# Para rodar o E2E aqui no futuro, acrescente um job próprio. Duas advertências
-# antes: o `smoke.spec.js` faz um GET no endpoint de produção (leitura, não
-# grava nada), e os specs @live NUNCA podem entrar — eles gravam na planilha
-# real. O `npm run test:e2e` já os exclui por `--grep-invert @live`.
-#
-#  e2e:
-#    runs-on: ubuntu-latest
-#    timeout-minutes: 30
-#    steps:
-#      - uses: actions/checkout@v4
-#      - uses: actions/setup-node@v4
-#        with:
-#          node-version: '24'
-#          cache: npm
-#      - run: npm ci
-#      - run: npx playwright install --with-deps chromium webkit
-#      - run: npm run test:e2e
-#      - uses: actions/upload-artifact@v4
-#        if: ${{ !cancelled() }}
-#        with:
-#          name: playwright-report
-#          path: playwright-report/
-#          retention-days: 7
+
+  # Task 31: E2E só no Chromium, só em PR. O WebKit fica para a rodada local
+  # (`npm run test:e2e`): no runner ele dobraria o tempo e o download.
+  # O `smoke.spec.js` faz um GET no endpoint de produção (leitura, não grava nada).
+  # Os specs @live NUNCA entram: eles gravam na planilha real.
+  e2e:
+    name: E2E (Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar o Chromium do Playwright
+        run: npx playwright install --with-deps chromium
+
+      # Mesma linha do `npm run test:e2e`, restrita ao Chromium. Localmente,
+      # em 14/12/2026: 171 casos, 5,6 min.
+      - name: Testes E2E
+        run: npx playwright test --project=chromium --grep-invert @live --retries=1
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
