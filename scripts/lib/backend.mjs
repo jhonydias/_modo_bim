@@ -260,18 +260,28 @@ export function urlDoEndpoint() {
     return url;
 }
 
-/** GET no doGet com algumas tentativas: a implantação nova pode levar segundos para responder. */
-export async function conferirNoAr(url, commitEsperado, { tentativas = 5, intervaloMs = 3000 } = {}) {
+/**
+ * GET no doGet até o commit esperado aparecer `seguidas` vezes em sequência.
+ * A troca de versão leva segundos para chegar a todos os servidores do Google: em
+ * 14/12/2026, logo depois de voltar da v16 para a v17, 1 de 6 leituras ainda veio da v16.
+ * Uma leitura certa sozinha não prova que a troca terminou.
+ */
+export async function conferirNoAr(url, commitEsperado, { tentativas = 12, intervaloMs = 3000, seguidas = 3 } = {}) {
     let ultimo = { ok: false, motivo: 'Sem resposta do endpoint.' };
+    let acertos = 0;
     for (let i = 1; i <= tentativas; i++) {
         try {
             const r = await fetch(`${url}?t=${Date.now()}`, { redirect: 'follow' });
             ultimo = conferirBuild(await r.json(), commitEsperado);
-            if (ultimo.ok || ultimo.semCarimbo) return ultimo;
+            if (ultimo.semCarimbo) return ultimo;
+            acertos = ultimo.ok ? acertos + 1 : 0;
+            if (acertos >= seguidas) return ultimo;
         } catch (e) {
+            acertos = 0;
             ultimo = { ok: false, motivo: 'Falha ao ler o endpoint: ' + e.message };
         }
         if (i < tentativas) await new Promise((ok) => setTimeout(ok, intervaloMs));
     }
+    if (ultimo.ok) ultimo = { ok: false, motivo: `O commit esperado apareceu, mas não ${seguidas} vezes seguidas: a troca de versão ainda está propagando.` };
     return ultimo;
 }

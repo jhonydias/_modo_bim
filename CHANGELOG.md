@@ -14,6 +14,8 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 - **Conferido antes da troca, só leitura:** o clasp 3 lê o `.clasprc.json` no formato antigo, igual ao secret do CI; o `status` sobe só `Code.gs` e `appsscript.json`; `list-versions` e `list-deployments` respondem.
 - **Dependabot:** o `@google/clasp` sai da lista de ignorados (continua sem majors).
 - Testes: `lerDeploy` com 6 casos. Unitários: 361 → **363**.
+- **Validado em produção:** `npm run deploy` publicou a versão **17** (`8d455f7`, tag `backend-v17`). `npm run rollback -- 16` levou o ar para o `16c7e72`, e `npm run rollback -- 17` trouxe de volta, os dois na mesma URL.
+- **Propagação da troca de versão:** logo depois do rollback, 1 de 6 leituras ainda veio da versão anterior. A conferência do deploy e do rollback (`conferirNoAr`) passou a exigir o commit esperado em 3 leituras seguidas. O `check:deriva` só acusa diferença se ela persistir em 4 leituras, com 10 s entre elas.
 
 ### Atualizações do Dependabot (task 31) · `.github/workflows/`, `package.json`, `package-lock.json`
 - Merge dos 5 primeiros PRs, todos com unitários e E2E verdes: `actions/checkout` 4 → 7 (#3), `actions/upload-pages-artifact` 3 → 5 (#4), `actions/deploy-pages` 4 → 5 (#6), `actions/upload-artifact` 4 → 7 (#8) e 6 dependências de desenvolvimento minor/patch (#7). Os dois do Pages entraram em sequência. O workflow `site` do último merge (`de70d35`) ficou verde nos cinco jobs, e o site segue no ar.
