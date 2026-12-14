@@ -7,6 +7,10 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ## 2026-12-14
 
+### Dependabot: `actions/setup-node` 4 → 7 (#9) · `.github/workflows/`
+- Os 8 usos do `setup-node` agora estão na v7. Some o aviso "Node.js 20 is deprecated" que aparecia em todos os workflows. Checks do PR verdes, merge em `061d760`, `deriva` e `site` verdes depois do merge.
+- **Deploy do backend pelo CI com o clasp 3 validado:** versão 18 (`5376077`, tag `backend-v18`), aprovada pelo usuário, ar igual ao `master`.
+
 ### clasp 2.4.2 → 3.4.1 (task 31) · `package.json`, `package-lock.json`, `scripts/lib/backend.mjs`, `scripts/deploy.mjs`, `scripts/rollback.mjs`, `.github/dependabot.yml`, `README.md`, `tests/unit/deploy.backend.test.js`
 - `@google/clasp` fixo em **3.4.1**, a mesma versão do gv-wedding.
 - **Deploy e rollback leem `clasp --json deploy`** (`deploymentId` e `versionNumber`) em vez do texto. `lerVersao` virou `lerDeploy`, que confere também o ID da implantação. Se o JSON não vier, ainda entende o texto do clasp 3 (`Deployed <id> @n`) e do 2.4.
