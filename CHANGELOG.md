@@ -7,6 +7,13 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
 
 ## 2026-12-14
 
+### Deploy do backend pelo GitHub Actions (task 28) · `.github/workflows/backend.yml` (novo), `scripts/lib/backend.mjs`, `README.md`
+- **Workflow `backend`:** push no `master` que muda `script/Code.gs`, `script/appsscript.json`, `.clasp.json` ou `.claspignore` (ou `workflow_dispatch`). Dois jobs:
+  - `verificar`, sem aprovação: `check:endpoint`, unitários e `check:deriva`. Se o backend no ar já é o do `master` (deploy local antes do push), termina sem publicar e sem pedir aprovação, para não gastar versão do limite de 200.
+  - `publicar`, no environment `apps-script-prod` (aprovação obrigatória): escreve o `.clasprc.json` a partir do secret `CLASPRC_JSON`, roda o mesmo `npm run deploy` da task 27, envia a tag `backend-v<n>` e apaga o login.
+- **`estadoDoGit`:** no Actions, HEAD destacado usa o branch do evento (`GITHUB_REF_NAME`). Fora dele, continua recusado.
+- **Falta, com o dono do repo:** criar o environment `apps-script-prod` com revisor obrigatório e o secret `CLASPRC_JSON` dentro dele. Sem isso o job `publicar` falha no login, antes de tocar no Apps Script.
+
 ### Detecção de deriva do backend (task 29) · `scripts/check-deriva.mjs` (novo), `.github/workflows/deriva.yml` (novo), `scripts/lib/backend.mjs`, `package.json`, `tests/unit/deploy.backend.test.js`
 - **`npm run check:deriva`:** lê o `build` do `doGet` e compara o `Code.gs` e o `appsscript.json` daquele commit com os do `origin/master`. Falha quando o `master` mudou o backend sem deploy, ou quando o commit no ar nunca chegou ao GitHub; versão sem carimbo só gera aviso. Compara arquivos, e não "último commit do backend", porque o deploy carimba o HEAD, que pode ser um commit só de docs (caso da versão 15, `32e108f`).
 - **Workflow `deriva`:** todo dia às 08:00 de Brasília, mais `workflow_dispatch` e uma execução quando o próprio script muda. Só leitura (um GET e git), sem `npm ci`. O GitHub desliga agendamento de repo público sem commit há 60 dias: reativar em Actions → deriva.
@@ -30,6 +37,31 @@ Formato: data (mais recente no topo) → o que mudou e em quais arquivos.
   - **Fases:** F0 Fundação a F6 Desligamento, com a migração feita por fase.
   - **Decisões:** horas de "Day e Joe" contam inteiras para cada uma; cronômetro com tabela de apontamentos; o Notion de cada parte vira só leitura quando ela entra no ar; desconto de novembro pela data do lead, com o preço congelado ao apresentar o mapa.
 - O sistema vai morar num repositório próprio. Estes arquivos mudam para lá quando ele for criado.
+
+### Sistema interno: planos da F0 e da F1 · `docs/superpowers/plans/` (novos)
+- **`2026-12-14-sistema-f0-fundacao.md` (9 tarefas):**
+  - repositório privado `modo-bim-sistema`;
+  - schema e codec das células;
+  - repositório sobre a planilha, com plataforma injetável para testes;
+  - roteador por papel e login com Google, com sessões de 30 dias;
+  - config editável, usuários e backup diário;
+  - bundle e deploy do Apps Script;
+  - casca React com tabela e exportação CSV;
+  - publicação no Cloudflare Pages.
+- **`2026-12-14-sistema-f1-operacao.md` (12 tarefas):**
+  - entidades da F1;
+  - fx de tarefas com apontamentos (união de intervalos);
+  - ocupação e progresso das fases;
+  - agregações de horas e matriz de ocupação com cenários;
+  - as 16 views de tarefas;
+  - API de planejamento e operação;
+  - editor de tarefa com cronômetro, telas de Planejamento, gráficos de horas, Clientes, Gantt e Ocupação;
+  - migração do Notion com relatório de paridade.
+- **Decisões dos planos:**
+  - semana de segunda a domingo, a confirmar pela paridade;
+  - grupos de status: Arquivado conta como concluído;
+  - "Vencendo" = prazo até hoje + 7 dias;
+  - modelos de tarefa só preenchem status e área.
 
 ---
 

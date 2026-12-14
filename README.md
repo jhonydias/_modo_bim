@@ -86,6 +86,18 @@ então **a URL não muda** e nenhum HTML precisa ser tocado. Desde a task 27 ele
 3. **Confere no ar:** o GET no endpoint passa a devolver `build: { commit, commitCompleto, data, branch }`,
    e o deploy só termina verde se o commit no ar for o publicado.
 
+**Pelo GitHub Actions (task 28):** um push no `master` que muda `script/Code.gs`,
+`script/appsscript.json`, `.clasp.json` ou `.claspignore` dispara o workflow `backend`. Ele roda os
+testes e o `check:deriva`. Se o backend no ar já for o do `master` (você publicou localmente antes do
+push), para aí. Senão, pede aprovação no environment `apps-script-prod` e roda o mesmo
+`npm run deploy`, enviando a tag no fim. Para republicar de propósito: Actions → backend → Run workflow.
+Precisa do secret `CLASPRC_JSON` (conteúdo do `.clasprc.json` da conta modobimcontato) dentro desse
+environment. O token cai se a senha da conta mudar ou se ficar 6 meses sem uso: refaça o
+`npm run login` e atualize o secret.
+
+**Conferir se o ar bate com o repo (task 29):** `npm run check:deriva`. O workflow `deriva` roda isso
+todo dia às 08:00 de Brasília.
+
 **Para voltar uma versão:**
 
 ```bash

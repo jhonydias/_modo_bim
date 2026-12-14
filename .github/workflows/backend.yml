@@ -1,0 +1,136 @@
+# Task 28: deploy do backend Apps Script pelo GitHub Actions.
+#
+# Mudou o que sobe para o Apps Script no master:
+#   1. `verificar` (sem aprovação): testes e check:deriva (task 29). Se o backend no ar
+#      já é igual ao master (alguém rodou `npm run deploy` local antes do push), para aqui:
+#      nada de versão nova nem pedido de aprovação à toa.
+#   2. `publicar` (environment com aprovação): npm run deploy, com guardas de git,
+#      carimbo, versão na implantação fixa, tag backend-v<n> e conferência no ar (task 27),
+#      e o push da tag.
+# O workflow_dispatch publica sempre, mesmo sem diferença (republicar de propósito).
+#
+# Pré-requisitos, feitos pelo dono do repositório (Settings → Environments):
+#   1. Environment `apps-script-prod` com "Required reviewers".
+#   2. Secret `CLASPRC_JSON` DENTRO desse environment, com o conteúdo do .clasprc.json
+#      gerado por `npm run login` com modobimcontato@gmail.com.
+# Sem o secret o job falha no passo "Login do clasp", antes de tocar no Apps Script.
+#
+# Cada deploy cria uma versão, e o Apps Script aceita no máximo 200 por projeto: por isso
+# o filtro de caminhos e o job `verificar`. Push só de HTML nunca chega aqui.
+
+name: backend
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - script/Code.gs
+      - script/appsscript.json
+      - .claspignore
+      - .clasp.json
+  workflow_dispatch:
+
+# Nunca cortar um deploy no meio; o próximo espera.
+concurrency:
+  group: backend
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      publicar: ${{ steps.decidir.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      # Mesmo gate do testes.yml: backend que não passa aqui não sobe.
+      - name: Testes
+        run: |
+          npm run check:endpoint
+          npm run test:unit -- --reporter=github-actions --reporter=default
+
+      # Sai 0 quando o ar já bate com o master; 1 quando difere (ou não deu para ler).
+      - name: Backend no ar contra o master
+        id: deriva
+        continue-on-error: true
+        run: npm run check:deriva
+
+      - name: Decidir
+        id: decidir
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ steps.deriva.outcome }}" != "success" ]; then
+            echo "publicar=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::O backend no ar já é o do master (deploy local?). Nada a publicar."
+            echo "publicar=nao" >> "$GITHUB_OUTPUT"
+          fi
+
+  publicar:
+    name: publicar no Apps Script
+    needs: verificar
+    if: needs.verificar.outputs.publicar == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: apps-script-prod
+      url: https://script.google.com/macros/s/AKfycbyRHztm-hPx5A_k4-BCxOQje0Stq-ifz_VGU4u3Z7fbOy2_rAmfWB8vQ0lfvIdbZso/exec
+    permissions:
+      # Para empurrar a tag backend-v<n>. Nada mais é escrito no repositório.
+      contents: write
+
+    steps:
+      # Histórico completo: as guardas comparam o HEAD com o origin/master.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      # O .clasprc.json fica na raiz (ignorado pelo git) e é apagado no fim.
+      - name: Login do clasp
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+        run: |
+          if [ -z "$CLASPRC_JSON" ]; then
+            echo "::error::Secret CLASPRC_JSON ausente no environment apps-script-prod (ver tasks/28)."
+            exit 1
+          fi
+          printf '%s' "$CLASPRC_JSON" > .clasprc.json
+          node -e "JSON.parse(require('fs').readFileSync('.clasprc.json','utf8'))" \
+            || { echo "::error::CLASPRC_JSON não é um JSON válido."; exit 1; }
+
+      # A tag é anotada: o git precisa de uma identidade.
+      - name: Identidade do git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Publicar
+        run: npm run deploy
+
+      - name: Enviar a tag
+        run: git push origin --tags
+
+      - name: Apagar o login
+        if: always()
+        run: rm -f .clasprc.json

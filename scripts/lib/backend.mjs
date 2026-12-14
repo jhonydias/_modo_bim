@@ -186,8 +186,14 @@ export function estadoDoGit() {
         throw new Error('git fetch origin ' + BRANCH_DE_PRODUCAO + ' falhou. Sem rede não há deploy.\n' + (e.stderr || e.message));
     }
     const linhas = (s) => (s ? s.split(/\r?\n/).filter(Boolean) : []);
+    // No GitHub Actions o checkout pode deixar o HEAD destacado ("HEAD"); aí o
+    // branch é o do evento. Fora dele, um HEAD destacado continua sendo recusado.
+    let branch = git('rev-parse', '--abbrev-ref', 'HEAD');
+    if (branch === 'HEAD' && process.env.GITHUB_ACTIONS === 'true' && process.env.GITHUB_REF_TYPE === 'branch') {
+        branch = process.env.GITHUB_REF_NAME;
+    }
     return {
-        branch: git('rev-parse', '--abbrev-ref', 'HEAD'),
+        branch,
         sujos: linhas(git('status', '--porcelain', '--untracked-files=all', '--', ...CAMINHOS_DO_BACKEND)),
         contemOrigin: gitOk('merge-base', '--is-ancestor', `origin/${BRANCH_DE_PRODUCAO}`, 'HEAD'),
         adiante: linhas(git('log', '--oneline', `origin/${BRANCH_DE_PRODUCAO}..HEAD`))
